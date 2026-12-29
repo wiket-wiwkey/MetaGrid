@@ -7,9 +7,10 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "npm run build && wrangler pages dev dist --d1 DB",
+    "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "wrangler pages dev dist --d1 DB",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "setup": "node scripts/setup.mjs"
   },
