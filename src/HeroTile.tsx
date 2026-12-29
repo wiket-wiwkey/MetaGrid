@@ -1,0 +1,129 @@
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react'
+import { createPortal } from 'react-dom'
+import { art, icons, roles, portrait, type Hero } from './model'
+import crops from './crops.json'
+
+export function Rank({ tier }: { tier: string }) {
+  if (!tier) return null
+  return (
+    <span className={'rank rank-' + tier} aria-label={'Тир ' + tier}>
+      {tier}
+    </span>
+  )
+}
+function Preview({ hero: h, anchor }: { hero: Hero; anchor: HTMLElement }) {
+  const popup = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const box = popup.current!
+    const a = anchor.getBoundingClientRect()
+    const { width: w, height: height } = box.getBoundingClientRect()
+    const width = document.documentElement.clientWidth
+    let x = a.right + 14
+    let y = a.y + (a.height - height) * 0.5
+    if (x + w > width - 12) {
+      x = a.left - w - 14
+      if (x < 12) {
+        x = Math.min(width - w - 12, Math.max(12, a.x + (a.width - w) * 0.5))
+        y = a.y > height + 14 ? a.y - height - 12 : a.bottom + 12
+      }
+    }
+    box.style.left = x + 'px'
+    box.style.top = Math.max(10, Math.min(innerHeight - height - 10, y)) + 'px'
+  }, [h, anchor])
+  return createPortal(
+    <div role="tooltip" id={'tip-' + h.id} ref={popup} className={'peek attr-' + h.attr}>
+      <div className="peek-top">
+        <img className="peek-art" alt="" src={art(h)} onError={(e) => (e.currentTarget.hidden = true)} />
+        <div className="peek-title">
+          <Rank tier={h.tier} />
+          <img alt="" className="attribute" src={'/icons/' + icons[h.attr] + '.png'} />
+        </div>
+        <strong>{h.name}</strong>
+      </div>
+      <div className="peek-body">
+        <span>{h.roles.map((r) => roles[r]).join(' · ')}</span>
+        {h.summary.trim() && <p>{h.summary}</p>}
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
+interface Props {
+  h: Hero
+  muted: boolean
+  badges: boolean
+  go: (e: MouseEvent<HTMLAnchorElement>) => void
+  children: ReactNode
+}
+export function HeroTile({ h, muted, badges, go, children }: Props) {
+  const anchor = useRef<HTMLElement>(null)
+  const [active, setActive] = useState(false)
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    if (!active) return
+    const id = window.setTimeout(() => setShow(true), 225)
+    const close = () => {
+      setActive(false)
+      setShow(false)
+    }
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close()
+    }
+    window.addEventListener('keydown', key)
+    window.addEventListener('scroll', close, { passive: true })
+    window.addEventListener('resize', close)
+    window.addEventListener('blur', close)
+    return () => {
+      clearTimeout(id)
+      window.removeEventListener('keydown', key)
+      window.removeEventListener('scroll', close)
+      window.removeEventListener('resize', close)
+      window.removeEventListener('blur', close)
+    }
+  }, [active])
+  function hide() {
+    setActive(false)
+    setShow(false)
+  }
+  return (
+    <article
+      ref={anchor}
+      className={'tile' + (muted ? ' dimmed' : '')}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'touch') setActive(true)
+      }}
+      onPointerLeave={hide}
+      onPointerDown={hide}
+      onFocus={(e) => {
+        if (e.target.matches(':focus-visible')) setActive(true)
+      }}
+      onBlur={hide}
+    >
+      <a
+        href={'/hero/' + h.id}
+        onClick={go}
+        aria-label={h.tier ? h.name + ' · Тир ' + h.tier : h.name}
+        aria-describedby={show ? 'tip-' + h.id : undefined}
+      >
+        <img
+          style={{
+            objectPosition: h.portrait ? 'center' : (crops[h.id as keyof typeof crops] ?? 50) + '% center',
+          }}
+          src={portrait(h)}
+          onError={(e) => {
+            const img = e.currentTarget
+            if (img.getAttribute('src') === h.portrait) img.src = '/heroes/' + h.id + '.png'
+            else img.hidden = true
+          }}
+          alt=""
+          loading="lazy"
+        />
+        {badges && <Rank tier={h.tier} />}
+        <span className="caption">{h.name}</span>
+      </a>
+      {children}
+      {show && anchor.current && <Preview hero={h} anchor={anchor.current} />}
+    </article>
+  )
+}

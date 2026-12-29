@@ -1,0 +1,36 @@
+{
+  "name": "metagrid",
+  "description": "Сетка героев Dota 2 с редактором меты на Cloudflare",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler pages dev dist --d1 DB",
+    "build": "tsc --noEmit && vite build",
+    "preview": "wrangler pages dev dist --d1 DB",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource-variable/roboto-condensed": "^6.0.1",
+    "@fontsource/spectral": "^6.0.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@webgpu/types": "^0.1.74",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}
