@@ -8,6 +8,10 @@
     "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "metagrid" }
-  ]
+  {
+    "binding": "DB",
+    "database_name": "metagri",
+    "database_id": "75dafa41-7233-41e4-aad5-80796f7ba598"
+  }
+]
 }
