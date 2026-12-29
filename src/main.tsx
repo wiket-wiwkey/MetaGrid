@@ -432,11 +432,15 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
                       <ArrowUpRight />
                     </a>
                   )}
-                  {hero.guides.map((guide, i) => (
-                    <GuideLink key={i} guide={guide} current={data.patch} />
-                  ))}
                   {star(hero, true)}
                 </div>
+                {hero.guides.length > 0 && (
+                  <div className="guides">
+                    {hero.guides.map((guide, i) => (
+                      <GuideLink key={i} guide={guide} current={data.patch} />
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -83,7 +83,7 @@ nav a,
 .select,
 .eyebrow,
 .roleNames,
-.roleNames span,
+.roleNames > span,
 .links,
 .parameters,
 .parameters span,
@@ -439,7 +439,7 @@ kbd {
   flex-direction: column;
 }
 .tiers .tiles {
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(calc(var(--cols) * 4), minmax(0, 1fr));
 }
 .tile {
   isolation: isolate;
@@ -653,22 +653,20 @@ kbd {
 .peek-body {
   padding: 14px 17px 18px;
 }
-.peek-body span {
-  color: var(--hue);
-  font-size: 13px;
-  font-weight: 550;
-}
 .peekRoles {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
 }
-.peekRoles span {
+.peekRoles > span {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  color: var(--hue);
+  font-size: 13px;
+  font-weight: 550;
 }
-.peekRoles span.current {
+.peekRoles > span.current {
   color: #fff;
 }
 .peekRoles .rank {
@@ -879,7 +877,7 @@ body:has(dialog[open]) {
 }
 .eyebrow,
 .roleNames,
-.roleNames span,
+.roleNames > span,
 .links,
 .parameters span {
   gap: 10px;
@@ -999,9 +997,6 @@ body:has(dialog[open]) {
   }
   .compact .groups {
     --cols: 4;
-  }
-  .tiers .tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .tile {
     aspect-ratio: 0.78;
@@ -1142,7 +1137,7 @@ body:has(dialog[open]) {
     --cols: 5;
   }
   .tiers .tiles {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(calc(var(--cols) * 2), minmax(0, 1fr));
   }
   .groups .heading {
     font-size: 15px;
@@ -1213,9 +1208,6 @@ body:has(dialog[open]) {
   }
   .compact .groups {
     --cols: 4;
-  }
-  .tiers .tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .profileNav {
     padding-top: 18px;
@@ -1378,7 +1370,8 @@ body:has(dialog[open]) {
   .profile h1 {
     font-size: 43px;
   }
-  .links > * {
+  .links > *,
+  .guides > * {
     width: 100%;
   }
   .eyebrow {
@@ -1424,10 +1417,18 @@ body:has(dialog[open]) {
   align-items: stretch;
 }
 .links .action,
-.links .star {
+.links .star,
+.guides .guide {
   min-height: 48px;
 }
-.links .guide {
+.guides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 12px;
+}
+.guides .guide {
   padding: 10px 14px;
   text-align: left;
   background: #201e30;
@@ -1436,10 +1437,10 @@ body:has(dialog[open]) {
   max-width: 100%;
   line-height: 1.25;
 }
-.links .guide span {
+.guides .guide span {
   overflow-wrap: anywhere;
 }
-.links .guide small {
+.guides .guide small {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -1449,7 +1450,7 @@ body:has(dialog[open]) {
   margin-top: 3px;
   font-weight: 480;
 }
-.links .guide .guideRole {
+.guides .guide .guideRole {
   font-style: normal;
   font-weight: 580;
 }
@@ -1459,13 +1460,13 @@ body:has(dialog[open]) {
   padding-left: 7px;
   margin-left: 4px;
 }
-.links .different small {
+.guides .different small {
   color: #ffd093;
 }
-.links .different {
+.guides .different {
   border-color: #b8916766;
 }
-.links .guide:hover {
+.guides .guide:hover {
   border-color: var(--accent);
   background: #29263e;
 }
