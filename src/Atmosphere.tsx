@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import shader from './mist.wgsl?raw'
 
-export default function Atmosphere() {
+export type EffectMode = 'on' | 'auto' | 'off'
+
+export default function Atmosphere({ mode }: { mode: EffectMode }) {
   const target = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = target.current!
-    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    if (mode === 'off') return
+    const media = mode === 'auto' ? matchMedia('(prefers-reduced-motion: reduce)') : null
     if (!navigator.gpu) return
     let disposed = false
     let device: GPUDevice | undefined
@@ -22,11 +25,11 @@ export default function Atmosphere() {
       device = undefined
     }
     async function init() {
-      if (disposed || media.matches || device) return
+      if (disposed || media?.matches || device) return
       const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'low-power' })
-      if (!adapter || disposed || media.matches) return
+      if (!adapter || disposed || media?.matches) return
       const gpu = await adapter.requestDevice()
-      if (disposed || media.matches || device) {
+      if (disposed || media?.matches || device) {
         gpu.destroy()
         return
       }
@@ -61,7 +64,7 @@ export default function Atmosphere() {
       let busy = false
       function draw(now: number) {
         if (document.hidden || device !== gpu || disposed) return
-        if (media.matches) return stop()
+        if (media?.matches) return stop()
         raf = requestAnimationFrame(draw)
         if (busy || now - last < 1000 / 24) return
         elapsed += Math.min(0.1, (now - last) / 1000)
@@ -112,7 +115,7 @@ export default function Atmosphere() {
     }
     let resume = () => {}
     function motion() {
-      if (media.matches) stop()
+      if (media?.matches) stop()
       else
         init().catch((error) => {
           console.warn('WebGPU:', error)
@@ -124,14 +127,14 @@ export default function Atmosphere() {
       else resume()
     }
     document.addEventListener('visibilitychange', visibility)
-    media.addEventListener('change', motion)
+    media?.addEventListener('change', motion)
     motion()
     return () => {
       disposed = true
       stop()
       document.removeEventListener('visibilitychange', visibility)
-      media.removeEventListener('change', motion)
+      media?.removeEventListener('change', motion)
     }
-  }, [])
+  }, [mode])
   return <canvas aria-hidden="true" ref={target} className="mist" />
 }

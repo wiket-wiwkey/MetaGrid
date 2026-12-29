@@ -1380,9 +1380,6 @@ body:has(dialog[open]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mist {
-    display: none;
-  }
   * {
     transition: none !important;
     animation: none !important;
@@ -1445,4 +1442,19 @@ body:has(dialog[open]) {
   .catalog {
     padding-top: 18px;
   }
+}
+
+label.effects {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.effects select {
+  font: inherit;
+  font-size: 14px;
+  color: #e4dcff;
+  background: #211e30;
+  border: 1px solid #524965;
+  border-radius: 7px;
+  padding: 8px;
+  cursor: pointer;
 }

@@ -1,6 +1,6 @@
 import Brand from './Brand'
 import { HeroTile, Rank } from './HeroTile'
-import Atmosphere from './Atmosphere'
+import Atmosphere, { type EffectMode } from './Atmosphere'
 import { useEffect, useRef, useState, lazy, Suspense, type ReactNode, type MouseEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -173,6 +173,7 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
   const [compact, resize] = useStored('compact', false)
   const [names, toggleNames] = useStored('names', true)
   const [badges, toggleBadges] = useStored('badges', true)
+  const [effects, setEffects] = useStored<EffectMode>('effects', 'on')
   const input = useRef<HTMLInputElement>(null)
   const selector = useRef<HTMLDivElement>(null)
   const list = ordered(data.heroes)
@@ -294,7 +295,7 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
   return (
     <>
       <div className="backdrop" aria-hidden="true">
-        <Atmosphere />
+        <Atmosphere key={effects} mode={effects} />
       </div>
       <header>
         <div className="wrap header-inner">
@@ -595,6 +596,14 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
           <label>
             Обозначения тиров
             <input type="checkbox" checked={badges} onChange={() => toggleBadges(!badges)} />
+          </label>
+          <label className="effects">
+            Фоновые эффекты
+            <select value={effects} onChange={(e) => setEffects(e.target.value as EffectMode)}>
+              <option value="on">Всегда включены</option>
+              <option value="auto">Как в системе</option>
+              <option value="off">Выключены</option>
+            </select>
           </label>
         </Dialog>
       )}
