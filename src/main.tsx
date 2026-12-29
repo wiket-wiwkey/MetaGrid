@@ -36,9 +36,13 @@ import {
   tiers,
   explanations,
   art,
+  heroTier,
+  sortedRoles,
+  tierFor,
   isMatch,
   ordered,
   otherPatch,
+  type Guide,
   type Hero,
   type Publication,
 } from './model'
@@ -76,13 +80,13 @@ function fallback(img: HTMLImageElement, src: string) {
   if (img.getAttribute('src') === src) img.hidden = true
   else img.src = src
 }
-function Guide({ hero, current }: { hero: Hero; current: string }) {
-  const patch = hero.guidePatch.trim()
+function GuideLink({ guide, current }: { guide: Guide; current: string }) {
+  const patch = guide.patch.trim()
   const mismatch = otherPatch(patch, current)
   return (
     <a
       className={'action guide' + (mismatch ? ' different' : '')}
-      href={hero.steam}
+      href={guide.url}
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -90,11 +94,12 @@ function Guide({ hero, current }: { hero: Hero; current: string }) {
       <span>
         Гайд в Steam
         <small>
+          {roles[guide.role] && <em className="guideRole">{roles[guide.role]} ·</em>}
           {patch ? 'Патч ' + patch : 'Патч не указан'}
-          {hero.guideDate && (
+          {guide.date && (
             <>
               {' '}
-              · <time dateTime={hero.guideDate}>{hero.guideDate.split('-').reverse().join('.')}</time>
+              · <time dateTime={guide.date}>{guide.date.split('-').reverse().join('.')}</time>
             </>
           )}
           {mismatch && <strong>Сейчас {current}</strong>}
@@ -165,6 +170,7 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
   const { data } = publication
   const [path, to] = useState(location.pathname)
   const [role, pickRole] = useState(0)
+  const [tierRole, pickTierRole] = useState(1)
   const [query, search] = useState('')
   const [tier, pickTier] = useState('')
   const [modal, open] = useState('')
@@ -182,19 +188,20 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
   const page = pages.find((p) => p.path === (detail ? history.state?.from : path)) ?? pages[0]
   const saved = page.path === '/favorites'
   const byTier = page.path === '/tiers'
+  const activeRole = byTier ? tierRole : role
   const visible = byTier
-    ? list.filter((h) => h.tier)
+    ? list.filter((h) => heroTier(h, tierRole))
     : saved
       ? list.filter((h) => favorites.includes(h.id))
       : list
-  const matching = visible.filter((h) => isMatch(h, role, tier, query))
+  const matching = visible.filter((h) => isMatch(h, activeRole, tier, query))
   const selected = new Set(matching)
-  const filtering = !!(role || tier || query)
+  const filtering = byTier ? !!(tier || query) : !!(role || tier || query)
   const groups = (byTier ? tiers : attributes)
     .map((label, i) => ({
       label,
       i,
-      heroes: visible.filter((h) => (byTier ? h.tier === label : h.attr === i)),
+      heroes: visible.filter((h) => (byTier ? tierFor(h, tierRole) === label : h.attr === i)),
     }))
     .filter((g) => g.heroes.length)
   const all = groups.flatMap((g) => g.heroes)
@@ -240,7 +247,13 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
     }
   }, [])
   useEffect(() => {
-    document.title = hero ? hero.name + ' · metagrid' : 'metagrid'
+    document.title = hero
+      ? hero.name + ' · metagrid'
+      : byTier
+        ? 'Тир-лист · metagrid'
+        : saved
+          ? 'Избранное · metagrid'
+          : 'metagrid'
   }, [path])
   function reset() {
     search('')
@@ -285,7 +298,7 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
   }
   function card(h: Hero) {
     return (
-      <HeroTile key={h.id} h={h} muted={!selected.has(h)} badges={badges} go={go}>
+      <HeroTile key={h.id} h={h} role={activeRole} muted={!selected.has(h)} badges={badges} go={go}>
         {star(h)}
       </HeroTile>
     )
@@ -371,12 +384,6 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
               <div className="story">
                 <div className="eyebrow">
                   <Attribute id={hero.attr} />
-                  {hero.tier && (
-                    <>
-                      <span className="divider" />
-                      <Rank tier={hero.tier} /> Тир
-                    </>
-                  )}
                 </div>
                 <h1>
                   {hero.name.includes(' ') ? (
@@ -388,12 +395,13 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
                   )}
                 </h1>
                 <div className="roleNames">
-                  {hero.roles.map((r) => {
+                  {sortedRoles(hero).map((r) => {
                     const Icon = roleIcons[r]
                     return (
                       <span key={r}>
                         <Icon />
                         {roles[r]}
+                        {tierFor(hero, r) && <Rank tier={tierFor(hero, r)} />}
                       </span>
                     )
                   })}
@@ -424,7 +432,9 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
                       <ArrowUpRight />
                     </a>
                   )}
-                  {hero.steam && <Guide hero={hero} current={data.patch} />}
+                  {hero.guides.map((guide, i) => (
+                    <GuideLink key={i} guide={guide} current={data.patch} />
+                  ))}
                   {star(hero, true)}
                 </div>
               </div>
@@ -460,17 +470,22 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
                   <kbd>/</kbd>
                 )}
               </label>
-              <div className="rolebar">
+              <div
+                className="rolebar"
+                role="group"
+                aria-label={byTier ? 'Позиция тир-листа' : 'Фильтр по позиции'}
+              >
                 {roles.map((name, i) => {
                   if (!i) return null
                   const Icon = roleIcons[i]
                   return (
                     <button
                       key={i}
+                      type="button"
                       title={name}
                       aria-label={name}
-                      aria-pressed={role === i}
-                      onClick={() => pickRole(role === i ? 0 : i)}
+                      aria-pressed={byTier ? tierRole === i : role === i}
+                      onClick={() => (byTier ? pickTierRole(i) : pickRole(role === i ? 0 : i))}
                     >
                       <Icon />
                       <span>{name}</span>
@@ -542,7 +557,9 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
                   {emptySaved
                     ? 'Нажмите на звезду на карточке или странице героя.'
                     : byTier
-                      ? 'Здесь появятся герои, которым автор назначит тир.'
+                      ? 'Для позиции «' +
+                        roles[tierRole] +
+                        '» пока не указан ни один тир. Выберите другую позицию.'
                       : 'Автор пока не опубликовал подборку.'}
                 </p>
                 {emptySaved ? (
@@ -567,8 +584,8 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
       {modal === 'info' && (
         <Dialog title="О мете" close={() => open('')}>
           <p>
-            Авторская подборка для патча {data.patch}. Буква на портрете показывает приоритет героя при
-            выборе. В каждой группе герои расположены по алфавиту.
+            Авторская подборка для патча {data.patch}. Буква на портрете показывает приоритет героя на
+            выбранной позиции. В каждой группе герои расположены по алфавиту.
           </p>
           {tiers.map((t, i) => (
             <div className="explanation" key={t}>
@@ -577,9 +594,10 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
             </div>
           ))}
           <p>
-            Фильтры затемняют остальных героев. Нажмите на выбранную позицию ещё раз, чтобы снять фильтр.
-            Наведите курсор на героя для краткого описания или откройте его страницу. Избранное хранится в
-            этом браузере.
+            На главной фильтры затемняют остальных героев. Нажмите на выбранную позицию ещё раз, чтобы
+            снять фильтр. В тир-листе показана только одна выбранная позиция: переключайте позиции, чтобы
+            увидеть оценку героев для каждой из них. Наведите курсор на героя для краткого описания или
+            откройте его страницу. Избранное хранится в этом браузере.
           </p>
         </Dialog>
       )}

@@ -439,7 +439,7 @@ kbd {
   flex-direction: column;
 }
 .tiers .tiles {
-  grid-template-columns: repeat(calc(var(--cols) * 4), minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 .tile {
   isolation: isolate;
@@ -657,6 +657,26 @@ kbd {
   color: var(--hue);
   font-size: 13px;
   font-weight: 550;
+}
+.peekRoles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.peekRoles span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.peekRoles span.current {
+  color: #fff;
+}
+.peekRoles .rank {
+  width: 16px;
+  height: 17px;
+  font-size: 10.5px;
+  border-radius: 3px;
+  font-weight: 730;
 }
 .peek-body p {
   color: #e4e0ef;
@@ -883,6 +903,12 @@ body:has(dialog[open]) {
   gap: 20px;
   flex-wrap: wrap;
 }
+.roleNames .rank {
+  height: 21px;
+  width: 20px;
+  font-size: 12px;
+  margin-left: 1px;
+}
 .story p {
   font-size: clamp(16px, 1.22vw, 21px);
   line-height: 1.65;
@@ -973,6 +999,9 @@ body:has(dialog[open]) {
   }
   .compact .groups {
     --cols: 4;
+  }
+  .tiers .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .tile {
     aspect-ratio: 0.78;
@@ -1113,7 +1142,7 @@ body:has(dialog[open]) {
     --cols: 5;
   }
   .tiers .tiles {
-    grid-template-columns: repeat(calc(var(--cols) * 2), minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .groups .heading {
     font-size: 15px;
@@ -1184,6 +1213,9 @@ body:has(dialog[open]) {
   }
   .compact .groups {
     --cols: 4;
+  }
+  .tiers .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .profileNav {
     padding-top: 18px;
@@ -1416,6 +1448,10 @@ body:has(dialog[open]) {
   font-size: 12px;
   margin-top: 3px;
   font-weight: 480;
+}
+.links .guide .guideRole {
+  font-style: normal;
+  font-weight: 580;
 }
 .guide small strong {
   font-weight: 550;

@@ -4,22 +4,26 @@ export const icons = ['strength', 'agility', 'intelligence', 'universal']
 export const roles = ['', 'Керри', 'Мид', 'Оффлейн', 'Поддержка', 'Полная поддержка']
 export const explanations = ['Приоритетный выбор', 'Сильные герои', 'Ситуативный выбор']
 
+export interface Guide {
+  role: number
+  url: string
+  patch: string
+  date: string
+}
 export interface Hero {
   id: string
   name: string
   aliases: string
   roles: number[]
   attr: number
-  tier: string
+  roleTiers: Partial<Record<number, string>>
+  guides: Guide[]
   visible: boolean
   melee: boolean
   complexity: number
   summary: string
   description: string
   tracker: string
-  steam: string
-  guidePatch: string
-  guideDate: string
   portrait: string
   art: string
 }
@@ -34,6 +38,17 @@ export interface Publication {
 }
 export const portrait = (hero: Hero) => hero.portrait || '/heroes/' + hero.id + '.png'
 export const art = (hero: Hero) => hero.art || '/art/' + hero.id + '.png'
+export const sortedRoles = (hero: Hero) => [...hero.roles].sort((a, b) => a - b)
+export const tierFor = (hero: Hero, role: number) => (role ? (hero.roleTiers?.[role] ?? '') : '')
+export function heroTier(hero: Hero, role = 0) {
+  if (role) return tierFor(hero, role)
+  let best = ''
+  for (const r of hero.roles) {
+    const tier = tierFor(hero, r)
+    if (tier && (!best || tiers.indexOf(tier) < tiers.indexOf(best))) best = tier
+  }
+  return best
+}
 export const norm = (q: string) =>
   q
     .toLowerCase()
@@ -48,24 +63,72 @@ export const byName = (a: Hero, b: Hero) => names.compare(a.name, b.name)
 export function ordered(heroes: Hero[]) {
   return heroes.filter((h) => h.visible).sort(byName)
 }
+type LegacyHero = {
+  tier?: unknown
+  steam?: unknown
+  guidePatch?: unknown
+  guideDate?: unknown
+  roleTiers?: unknown
+  guides?: unknown
+}
+const legacyTier = (value: unknown) => {
+  const tier = value === 'C' ? 'B' : value
+  return typeof tier === 'string' && tiers.includes(tier) ? tier : ''
+}
+const text = (value: unknown) => (typeof value === 'string' ? value : '')
+
 // Upgrade legacy D1 documents and exported backups in memory. Publish persists the new format.
-export function upgrade(data: Catalog, defaults: Catalog) {
+export function upgrade(data: Catalog, defaults: Catalog): Catalog {
   if (!Array.isArray(data?.heroes)) return data
   const examples = new Map(defaults.heroes.map((h) => [h.id, h.summary]))
   return {
     ...data,
-    heroes: data.heroes.map((h) => ({
-      ...h,
-      tier: h?.tier === 'C' ? 'B' : (h?.tier ?? ''),
-      guidePatch: h?.guidePatch ?? '',
-      guideDate: h?.guideDate ?? '',
-      summary: h?.summary ?? examples.get(h?.id) ?? '',
-    })),
+    heroes: data.heroes.map((raw): Hero => {
+      const h = raw as Hero & LegacyHero
+      const roles = Array.isArray(h.roles)
+        ? [...new Set(h.roles.filter((r) => [1, 2, 3, 4, 5].includes(r)))]
+        : []
+      const roleTiers: Record<string, string> = {}
+      if (h.roleTiers && typeof h.roleTiers === 'object' && !Array.isArray(h.roleTiers)) {
+        for (const r of roles) {
+          const tier = legacyTier((h.roleTiers as Record<string, unknown>)[r])
+          if (tier) roleTiers[r] = tier
+        }
+      } else if (h.tier !== undefined) {
+        const tier = legacyTier(h.tier)
+        if (tier) for (const r of roles) roleTiers[r] = tier
+      }
+      let guides: Guide[]
+      if (Array.isArray(h.guides)) {
+        guides = h.guides
+          .filter((g): g is Guide => !!g && typeof g === 'object')
+          .map((g) => ({
+            role: Number(g.role),
+            url: text(g.url),
+            patch: text(g.patch),
+            date: text(g.date),
+          }))
+      } else {
+        const url = text(h.steam)
+        guides = url
+          ? [{ role: roles[0] ?? 0, url, patch: text(h.guidePatch), date: text(h.guideDate) }]
+          : []
+      }
+      const { tier, steam, guidePatch, guideDate, ...rest } = h
+      return {
+        ...(rest as Hero),
+        roles,
+        roleTiers,
+        guides,
+        summary: h.summary ?? examples.get(h.id) ?? '',
+      }
+    }),
   }
 }
 
 export function isMatch(h: Hero, role: number, tier: string, query: string) {
-  return (!role || h.roles.includes(role)) && (!tier || h.tier === tier) && matches(h, query)
+  const tierMatches = !tier || (role ? tierFor(h, role) === tier : h.roles.some((r) => tierFor(h, r) === tier))
+  return (!role || h.roles.includes(role)) && tierMatches && matches(h, query)
 }
 function urlOK(value: string, domain?: string) {
   if (value === '') return true
@@ -91,6 +154,14 @@ export function otherPatch(guide: string, current: string) {
   return !!guide.trim() && guide.trim().toLowerCase() !== current.trim().toLowerCase()
 }
 const short = (s: string, n: number) => typeof s === 'string' && s.length <= n
+const validRoleTiers = (h: Hero) =>
+  !!h.roleTiers &&
+  typeof h.roleTiers === 'object' &&
+  !Array.isArray(h.roleTiers) &&
+  Object.entries(h.roleTiers).every(
+    ([role, tier]) =>
+      h.roles.includes(Number(role)) && (tier === '' || (typeof tier === 'string' && tiers.includes(tier))),
+  )
 export function validate(data: Catalog) {
   if (
     !data ||
@@ -114,12 +185,12 @@ export function validate(data: Catalog) {
       return 'У каждого героя должно быть имя и уникальный идентификатор.'
     ids.add(h.id)
     if (
-      (h.tier !== '' && !tiers.includes(h.tier)) ||
       ![0, 1, 2, 3].includes(h.attr) ||
       !Array.isArray(h.roles) ||
       h.roles.length < 1 ||
       h.roles.length > 5 ||
       !h.roles.every((x) => [1, 2, 3, 4, 5].includes(x)) ||
+      !validRoleTiers(h) ||
       ![1, 2, 3].includes(h.complexity) ||
       typeof h.visible !== 'boolean' ||
       typeof h.melee !== 'boolean' ||
@@ -127,13 +198,28 @@ export function validate(data: Catalog) {
       !short(h.description, 8000) ||
       !short(h.aliases, 300)
     )
-      return h.name + ' — проверьте характеристики, текст и позиции.'
-    if (!short(h.guidePatch, 20) || (h.guideDate !== '' && !validDate(h.guideDate)))
-      return h.name + ' — проверьте версию и дату патча руководства.'
-    if (!urlOK(h.tracker, 'dota2protracker.com') || !urlOK(h.steam, 'steamcommunity.com'))
+      return h.name + ' — проверьте характеристики, тиры по позициям, текст и позиции.'
+    if (!Array.isArray(h.guides) || h.guides.length > 30)
+      return h.name + ' — проверьте список руководств.'
+    for (const g of h.guides) {
+      if (
+        !g ||
+        !h.roles.includes(g.role) ||
+        typeof g.url !== 'string' ||
+        !g.url.trim() ||
+        !short(g.patch, 20) ||
+        (g.date !== '' && !validDate(g.date)) ||
+        !urlOK(g.url, 'steamcommunity.com')
+      )
+        return (
+          h.name +
+          ' — у каждого руководства укажите позицию героя, ссылку на steamcommunity.com, версию и корректную дату патча.'
+        )
+    }
+    if (!urlOK(h.tracker, 'dota2protracker.com'))
       return (
         h.name +
-        ' — нужны HTTPS-ссылки на dota2protracker.com и steamcommunity.com. Ненужное поле оставьте пустым.'
+        ' — нужна HTTPS-ссылка на dota2protracker.com. Ненужное поле оставьте пустым.'
       )
     if (!urlOK(h.art) || !urlOK(h.portrait)) return h.name + ' — для изображений укажите HTTPS-ссылки.'
   }

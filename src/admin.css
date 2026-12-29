@@ -182,6 +182,116 @@
   opacity: 0.42;
   cursor: default;
 }
+.roleTiers {
+  display: grid;
+  gap: 9px;
+}
+.roleTier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  background: #151322;
+  border: 1px solid #3a3350;
+  border-radius: 6px;
+}
+.roleTier > b,
+.guideRoleHead b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e9e2ff;
+}
+.admin .hint {
+  color: #8e88a6;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.guideEditor {
+  display: grid;
+  gap: 11px;
+}
+.guideRole {
+  display: grid;
+  gap: 11px;
+  padding: 13px;
+  background: #14121f;
+  border: 1px solid #3a3350;
+  border-radius: 6px;
+}
+.guideRoleHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin .ghost {
+  padding: 8px 12px;
+  border: 1px dashed #5b5079;
+  border-radius: 5px;
+  color: #cfc3f5;
+  font-size: 13px;
+  gap: 6px;
+}
+.admin .ghost svg {
+  width: 15px;
+  height: 15px;
+}
+.admin .ghost:hover {
+  border-color: #b29ffb;
+  color: var(--accent);
+  background: #241f38;
+}
+.guideRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px 145px 40px;
+  gap: 10px;
+  align-items: end;
+}
+.admin .guideRow label {
+  gap: 5px;
+  font-size: 12px;
+}
+.admin .guideRemove {
+  height: 40px;
+  width: 40px;
+  border: 1px solid #4a3f61;
+  border-radius: 5px;
+  color: #d7b7c4;
+  background: #1a1626;
+}
+.admin .guideRemove svg {
+  width: 17px;
+  height: 17px;
+}
+.admin .guideRemove:hover {
+  color: #ffc2c2;
+  border-color: #b76b7a;
+  background: #2a1a24;
+}
+@media (max-width: 720px) {
+  .guideRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px;
+  }
+  .guideUrl {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 420px) {
+  .guideRow {
+    grid-template-columns: minmax(0, 1fr) 40px;
+  }
+  .guidePatch,
+  .guideDate {
+    grid-column: 1;
+  }
+  .guideRemove {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
 .admin summary {
   cursor: pointer;
   color: var(--accent);

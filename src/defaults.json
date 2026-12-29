@@ -10,15 +10,15 @@
       "roles": [
         3
       ],
-      "tier": "S",
+      "roleTiers": {
+        "3": "S"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Врывайтесь в группу врагов с Blink Dagger. Старайтесь зацепить героя, который больнее всего бьёт с руки, и включайте Blade Mail перед прыжком.",
       "tracker": "https://dota2protracker.com/hero/Axe",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Провоцирует врагов на атаку, отвечает круговыми ударами и добивает ослабленные цели топором."
@@ -33,15 +33,17 @@
         4,
         5
       ],
-      "tier": "S",
+      "roleTiers": {
+        "3": "S",
+        "4": "S",
+        "5": "S"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Прячьтесь за деревьями и бросайте крюк поперёк пути противника. Если союзника уже поймали, оставьте Meat Hook для спасения.",
       "tracker": "https://dota2protracker.com/hero/Pudge",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Вытягивает врага из укрытия крюком и удерживает на месте. Тем же крюком может спасти союзника."
@@ -54,15 +56,15 @@
       "roles": [
         3
       ],
-      "tier": "S",
+      "roleTiers": {
+        "3": "S"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Сражайтесь у стен и деревьев, чтобы пригвоздить соперника копьём. Ареной можно отсечь вражескую поддержку от керри.",
       "tracker": "https://dota2protracker.com/hero/Mars",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Запирает врагов в своей арене."
@@ -77,15 +79,17 @@
         4,
         3
       ],
-      "tier": "S",
+      "roleTiers": {
+        "2": "S",
+        "4": "S",
+        "3": "S"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Перекройте противнику отход первой Fissure. В большой драке дождитесь, пока иллюзии или крипы соберутся рядом с героями.",
       "tracker": "https://dota2protracker.com/hero/Earthshaker",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Мешает врагам, оглушая их раз за разом."
@@ -98,15 +102,15 @@
       "roles": [
         1
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Заранее соберите несколько лесных лагерей в один. Под God’s Strength заходите в драку вместе с инициатором.",
       "tracker": "https://dota2protracker.com/hero/Sven",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Могучими взмахами меча прорубает врагов насквозь."
@@ -119,15 +123,15 @@
       "roles": [
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Ищите дуэли рядом с союзниками, у которых есть быстрый урон. Перед прыжком проверьте, где находится герой со спасением.",
       "tracker": "https://dota2protracker.com/hero/Legion%20Commander",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Становится сильнее с каждой победой в дуэли."
@@ -141,15 +145,16 @@
         1,
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A",
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Скелеты давят свободные линии. Пока доступна вторая жизнь, можно первым заходить на возвышенность.",
       "tracker": "https://dota2protracker.com/hero/Wraith%20King",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Мгновенно воскресает после смерти."
@@ -164,15 +169,17 @@
         4,
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "2": "A",
+        "4": "A",
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Связка Avalanche и Toss особенно опасна из тумана войны. До драки решите, кого лучше бросить к своей команде.",
       "tracker": "https://dota2protracker.com/hero/Tiny",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Подбрасывает героев и обрушивает на них камнепад. С каждым уровнем ультимейта становится крупнее и бьёт сильнее."
@@ -185,15 +192,15 @@
       "roles": [
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Принимайте урон на себя. Угрозы Ravage часто достаточно, чтобы враги держались в стороне от башни.",
       "tracker": "https://dota2protracker.com/hero/Tidehunter",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Выдерживает атаки на передовой и оглушает врагов вокруг себя ударами щупалец."
@@ -206,15 +213,15 @@
       "roles": [
         1
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Заходите в драку внутри союзного инициатора. Оставляйте Rage на момент, когда противник попытается остановить вас.",
       "tracker": "https://dota2protracker.com/hero/Lifestealer",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Забирается в других существ, делая их быстрее и крепче."
@@ -227,15 +234,15 @@
       "roles": [
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "После прыжка дайте союзникам догнать цель с помощью Stampede. Ультимейт также помогает вывести команду из неудачной драки.",
       "tracker": "https://dota2protracker.com/hero/Centaur%20Warrunner",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Отражает урон в нападающих."
@@ -250,15 +257,17 @@
         3,
         1
       ],
-      "tier": "A",
+      "roleTiers": {
+        "2": "A",
+        "3": "A",
+        "1": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Подстраивайте атаки на башни под форму дракона. На линии снижайте урон соперника огненным дыханием.",
       "tracker": "https://dota2protracker.com/hero/Dragon%20Knight",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Превращается в грозного дракона дальнего боя."
@@ -272,15 +281,16 @@
         4,
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "4": "A",
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Держитесь рядом с героем, которого могут быстро убить. Вовремя начатый Snowball позволяет переждать опасное заклинание.",
       "tracker": "https://dota2protracker.com/hero/Tusk",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Снежным комом врывается во врагов, оглушая их."
@@ -293,15 +303,15 @@
       "roles": [
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "К первой ночи подготовьте ресурсы для атаки. Обходите драку сбоку и не давайте саппортам использовать заклинания.",
       "tracker": "https://dota2protracker.com/hero/Night%20Stalker",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Становится сильнее под покровом ночи."
@@ -315,15 +325,16 @@
         2,
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B",
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Ставьте метку перед Torrent. Команда успеет подойти, пока цель возвращается на прежнее место.",
       "tracker": "https://dota2protracker.com/hero/Kunkka",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Возвращает противника к метке, подбрасывает потоком воды и вызывает корабль-призрак."
@@ -336,15 +347,15 @@
       "roles": [
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Отмечайте цель до того, как керри начнёт её бить. Снижение брони особенно полезно на Рошане.",
       "tracker": "https://dota2protracker.com/hero/Slardar",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Преследует, ослабляет и оглушает врагов."
@@ -358,15 +369,16 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Ставьте яйцо так, чтобы противникам пришлось пройти через вашу команду. Заранее замедлите их атаки духами.",
       "tracker": "https://dota2protracker.com/hero/Phoenix",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Лечит и наносит урон ценой собственного здоровья."
@@ -380,15 +392,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Разменивайте здоровье на линии и обновляйте Bloodlust на союзном керри перед каждой дракой.",
       "tracker": "https://dota2protracker.com/hero/Ogre%20Magi",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Усиливает свои заклинания щепоткой удачи."
@@ -402,15 +415,16 @@
         3,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Выбирайте участок с деревьями и заранее наметьте путь отхода. Чем дольше длится драка, тем больше урона вы успеете нанести.",
       "tracker": "https://dota2protracker.com/hero/Timbersaw",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Прорубается сквозь лес в поисках противников."
@@ -424,15 +438,16 @@
         4,
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Разгоняйтесь на героя, к которому успевают союзники. Следите за мини-картой в поисках одиночных целей.",
       "tracker": "https://dota2protracker.com/hero/Spirit%20Breaker",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Мчится на врага из любой точки карты."
@@ -446,15 +461,16 @@
         3,
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Разворачивайтесь спиной к основному источнику урона. Затяжная драка помогает накопить заряды игл.",
       "tracker": "https://dota2protracker.com/hero/Bristleback",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Получает меньше урона, отвернувшись от врагов."
@@ -467,15 +483,15 @@
       "roles": [
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Поглощайте подходящих нейтральных крипов. Перед боем выберите цель, без заклинаний которой враги не смогут защититься.",
       "tracker": "https://dota2protracker.com/hero/Doom",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Запрещает одному врагу применять способности и восстанавливать здоровье."
@@ -488,15 +504,15 @@
       "roles": [
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Закрывайте узкие проходы ямой. Портал позволяет команде быстро сменить линию после выигранной драки.",
       "tracker": "https://dota2protracker.com/hero/Underlord",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Телепортирует свою команду в битву или помогает ей сбежать."
@@ -510,15 +526,16 @@
         3,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Фармите вдали от команды, когда готов Solar Guardian. Следите за здоровьем союзников, чтобы вовремя начать перелёт.",
       "tracker": "https://dota2protracker.com/hero/Dawnbreaker",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Прилетает на помощь союзникам, где бы они ни были."
@@ -532,15 +549,16 @@
         3,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Начинайте разбег из тумана войны. После столкновения двигайтесь рядом с целью, пока работает Trample.",
       "tracker": "https://dota2protracker.com/hero/Primal%20Beast",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Расталкивает всех вокруг и разбивает врагов в кровавое месиво."
@@ -554,15 +572,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Забирайте силу сразу у двух врагов. Надгробие лучше ставить на возвышенности или за деревьями.",
       "tracker": "https://dota2protracker.com/hero/Undying",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Призывает полчища зомби, атакующих врага."
@@ -576,15 +595,16 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Врывайтесь в дальнюю линию противника. Шестерни разделяют команду и мешают саппортам прийти на помощь.",
       "tracker": "https://dota2protracker.com/hero/Clockwerk",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Притягивается к врагам своим захватным крюком."
@@ -598,15 +618,16 @@
         3,
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Разведывайте волками подходы к башням. В форме волка преследуйте героев без мгновенного контроля.",
       "tracker": "https://dota2protracker.com/hero/Lycan",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Превращается в свирепого волка."
@@ -620,15 +641,16 @@
         1,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Выстраивайте маршрут фарма так, чтобы не терять бонус за убийства крипов. Первый крупный предмет должен ускорить захват карты.",
       "tracker": "https://dota2protracker.com/hero/Alchemist",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Быстро накапливает золото на крипах. Получает раннее преимущество в предметах и сражается под действием химической ярости."
@@ -642,15 +664,16 @@
         1,
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Подтягивайте цель к своим иллюзиям. Ищите драку, пока противник не собрал массовый урон.",
       "tracker": "https://dota2protracker.com/hero/Chaos%20Knight",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Притягивает жертву к себе и своим иллюзиям, чтобы обрушить на неё серию критических ударов."
@@ -663,15 +686,15 @@
       "roles": [
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Используйте деревья для неожиданных выходов на линии. Между драками восстанавливайте здоровье башен.",
       "tracker": "https://dota2protracker.com/hero/Treant%20Protector",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Опутывает врагов корнями, воззвав к силам леса."
@@ -685,15 +708,16 @@
         5,
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Оставайтесь в радиусе помощи своему керри. Против физического урона особенно важно не попасть под первый контроль.",
       "tracker": "https://dota2protracker.com/hero/Omniknight",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Твёрдо стоит на передовой, защищая и излечивая союзников."
@@ -706,15 +730,15 @@
       "roles": [
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Заставляйте соперника отступить от крипов огненными копьями. Проверяйте, есть ли у врага эффект, который отключает лечение.",
       "tracker": "https://dota2protracker.com/hero/Huskar",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Жертвует своим здоровьем, чтобы наносить больше урона."
@@ -728,15 +752,16 @@
         4,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": true,
       "visible": true,
       "description": "Заходите на линию со спины и отбрасывайте цель к союзнику. Сохраните камень для выхода из драки.",
       "tracker": "https://dota2protracker.com/hero/Earth%20Spirit",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Выводит врагов из строя и меняет их позицию."
@@ -750,15 +775,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Проведите духа через как можно больше целей и дождитесь его возвращения перед атакой.",
       "tracker": "https://dota2protracker.com/hero/Elder%20Titan",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Наносит врагам урон и выводит их из строя своим астральным духом."
@@ -772,15 +798,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Играйте рядом с союзниками, подстраивая ритм заклинаний под драку. Берегите ману для затяжных сражений.",
       "tracker": "https://dota2protracker.com/hero/Largo",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Усиливает союзников своей музыкой и развеивает эффекты языком."
@@ -793,15 +820,15 @@
       "roles": [
         1
       ],
-      "tier": "S",
+      "roleTiers": {
+        "1": "S"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "На линии сочетайте Blade Fury с замедлением союзника. Перед Omnislash дождитесь, когда рядом с целью останется как можно меньше крипов.\n\nПосле драки поставьте Healing Ward за спинами союзников и заберите ближайшую башню.",
       "tracker": "https://dota2protracker.com/hero/Juggernaut",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Прорубает путь сквозь врагов вращением клинка. Исцеляет команду тотемом и обрушивает серию ударов на одиночную цель."
@@ -814,15 +841,15 @@
       "roles": [
         1
       ],
-      "tier": "S",
+      "roleTiers": {
+        "1": "S"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Добивайте дальних крипов кинжалом. В драку заходите после первого контроля противника и сразу выходите на уязвимую цель.",
       "tracker": "https://dota2protracker.com/hero/Phantom%20Assassin",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Прыгает к врагам и наносит им критические удары."
@@ -835,15 +862,15 @@
       "roles": [
         1
       ],
-      "tier": "S",
+      "roleTiers": {
+        "1": "S"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Держите дистанцию и стреляйте с возвышенности. Приберегите Gust для героя, который попытается сократить расстояние.",
       "tracker": "https://dota2protracker.com/hero/Drow%20Ranger",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Сдерживает врагов ледяными стрелами и отбрасывает их порывом ветра. Наносит больше всего урона с безопасной дистанции."
@@ -857,15 +884,16 @@
         1,
         2
       ],
-      "tier": "S",
+      "roleTiers": {
+        "1": "S",
+        "2": "S"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Отрабатывайте дистанцию каждого койла. На линии вынуждайте противника отступать по прямой под следующий Shadowraze.",
       "tracker": "https://dota2protracker.com/hero/Shadow%20Fiend",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Наносит урон, выпуская из себя души павших врагов."
@@ -878,15 +906,15 @@
       "roles": [
         1
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Старайтесь начать драку вплотную к противнику. Держите прыжок на случай, если цель попытается уйти.",
       "tracker": "https://dota2protracker.com/hero/Ursa",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "С каждой атакой наносит врагу всё больше урона."
@@ -900,15 +928,16 @@
         1,
         2
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A",
+        "2": "A"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Перекачайте часть ловкости в силу перед выходом на опасную линию. Не тратьте Waveform, пока враг может вас поймать.",
       "tracker": "https://dota2protracker.com/hero/Morphling",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Обходит врагов, превращаясь в волну."
@@ -921,15 +950,15 @@
       "roles": [
         1
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Раздвигайте линии и следите, кто из героев с контролем пропал с карты. В драке ищите цель, которая уже потратила ману.",
       "tracker": "https://dota2protracker.com/hero/Anti-Mage",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Выжигает ману с каждым ударом и мгновенно перемещается между целями. Особенно опасен для магов с большим запасом маны."
@@ -942,15 +971,15 @@
       "roles": [
         1
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Ставьте хроносферу с края драки, оставляя союзных стрелков снаружи. После серии ударов верните здоровье прыжком.",
       "tracker": "https://dota2protracker.com/hero/Faceless%20Void",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Может остановить время для врагов."
@@ -964,15 +993,16 @@
         1,
         2
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A",
+        "2": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Поставьте ловушки на подходах к Рошану. На линии бейте крипов под таким углом, чтобы задевать героя за ними.",
       "tracker": "https://dota2protracker.com/hero/Templar%20Assassin",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Замедляет врагов своими ловушками."
@@ -985,15 +1015,15 @@
       "roles": [
         2
       ],
-      "tier": "A",
+      "roleTiers": {
+        "2": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Перед входом в бой оставляйте ремнант в безопасном месте. Ловите соперника цепями во время Sleight of Fist.",
       "tracker": "https://dota2protracker.com/hero/Ember%20Spirit",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Стремительно атакует и связывает врагов."
@@ -1006,15 +1036,15 @@
       "roles": [
         1
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Чередуйте волну крипов и ближайший лесной лагерь. Выбирайте для Eclipse место, где лучи попадут по героям.",
       "tracker": "https://dota2protracker.com/hero/Luna",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Бросает во врагов отскакивающие снаряды."
@@ -1027,15 +1057,15 @@
       "roles": [
         1
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Проверяйте вражеский обзор по восстановлению здоровья. Набирайте ловкость короткими разменами и возвращайтесь в бой.",
       "tracker": "https://dota2protracker.com/hero/Slark",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Снимает с себя негативные эффекты и накапливает ловкость с каждым ударом."
@@ -1049,15 +1079,16 @@
         1,
         2
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A",
+        "2": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Нападайте с деревьев и используйте узкие проходы для ультимейта. Не покидайте круг, пока враги вынуждены в нём сражаться.",
       "tracker": "https://dota2protracker.com/hero/Monkey%20King",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Прыгает на жертв с верхушек деревьев."
@@ -1071,15 +1102,16 @@
         2,
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B",
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Держитесь за спиной инициатора. Шрапнелью проверяйте возвышенности и закрывайте пути к своей позиции.",
       "tracker": "https://dota2protracker.com/hero/Sniper",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Держит соперников на расстоянии шрапнелью и добивает отступающих точным выстрелом."
@@ -1093,15 +1125,16 @@
         1,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Меняйте угол атаки после каждого Shukuchi. Заранее учитывайте, куда вас вернёт Time Lapse.",
       "tracker": "https://dota2protracker.com/hero/Weaver",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Обращает время вспять, чтобы вернуть свои здоровье и местоположение."
@@ -1114,15 +1147,15 @@
       "roles": [
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Добирайте фарм на свободной линии и следите за целями с малым запасом здоровья. Подключайтесь, когда враг остался один.",
       "tracker": "https://dota2protracker.com/hero/Spectre",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Неотрывно следует за жертвами и телепортируется к ним."
@@ -1135,15 +1168,15 @@
       "roles": [
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Держите соперников перед собой. Используйте Stone Gaze, чтобы команда могла занять выгодную позицию.",
       "tracker": "https://dota2protracker.com/hero/Medusa",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Останавливает врагов каменным взором."
@@ -1156,15 +1189,15 @@
       "roles": [
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Разведывайте иллюзиями и подводите их к башне перед Metamorphosis. Следите за доступными целями для обмена здоровьем.",
       "tracker": "https://dota2protracker.com/hero/Terrorblade",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Превращается в могучего демона дальнего боя."
@@ -1178,15 +1211,16 @@
         1,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Выбирайте цель, которой нужно много двигаться. Круг Blood Rite проще положить под союзное оглушение.",
       "tracker": "https://dota2protracker.com/hero/Bloodseeker",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Преследует раненых врагов с увеличенной скоростью."
@@ -1200,15 +1234,16 @@
         1,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Старайтесь накрыть ракетами одного героя. В больших боях выбирайте позицию, откуда видны сразу несколько целей.",
       "tracker": "https://dota2protracker.com/hero/Gyrocopter",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Сносит врагов пушечными залпами и самонаводящимися ракетами."
@@ -1221,15 +1256,15 @@
       "roles": [
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Оставляйте рядом дерево для оглушения. Ультимейт удобнее заряжать за пределами обзора противника.",
       "tracker": "https://dota2protracker.com/hero/Hoodwink",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Привязывает врагов к деревьям."
@@ -1244,15 +1279,17 @@
         5,
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B",
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Держитесь на безопасной стороне драки. Обмен позициями может спасти союзника или вытащить врага из-за башни.",
       "tracker": "https://dota2protracker.com/hero/Vengeful%20Spirit",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Может поменяться местами с любым героем неподалёку."
@@ -1265,15 +1302,15 @@
       "roles": [
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Отправляйте иллюзии вперёд и прячьте среди них настоящего героя. Уклоняйтесь от летящих снарядов с помощью Doppelganger.",
       "tracker": "https://dota2protracker.com/hero/Phantom%20Lancer",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Создаёт иллюзии, которые помогают обхитрить или сразить врага."
@@ -1287,15 +1324,16 @@
         3,
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Свяжите героя с высоким уроном и двигайтесь параллельно ему. После разрыва связи переключитесь на ближайшую цель.",
       "tracker": "https://dota2protracker.com/hero/Razor",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Крадёт урон врага, чтобы стать сильнее."
@@ -1309,15 +1347,16 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Стреляйте по цели под союзным контролем. Ультимейт помогает всей команде незаметно выйти на позицию.",
       "tracker": "https://dota2protracker.com/hero/Mirana",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Оглушает врагов точными попаданиями стрел."
@@ -1331,15 +1370,16 @@
         1,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Ищите одиночных саппортов и открытые башни. Перед атакой проверьте, у кого есть раскрытие невидимости.",
       "tracker": "https://dota2protracker.com/hero/Clinkz",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Нападает на одиноких врагов из невидимости."
@@ -1352,15 +1392,15 @@
       "roles": [
         1
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Переключайтесь на ближний бой вплотную к цели. Перед ультимейтом убедитесь, что рядом нет лишних целей.",
       "tracker": "https://dota2protracker.com/hero/Troll%20Warlord",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Сражается в ближнем или в дальнем бою по своему усмотрению."
@@ -1374,15 +1414,16 @@
         1,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Оставляйте заряд прыжка для отступления. Накрывайте дымом саппортов в момент начала драки.",
       "tracker": "https://dota2protracker.com/hero/Riki",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Находится в невидимости, пока не решит нанести удар."
@@ -1396,15 +1437,16 @@
         3,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Проложите паутину от линии до соседних лагерей. Уводите пауков от массовых заклинаний.",
       "tracker": "https://dota2protracker.com/hero/Broodmother",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Охотится на врагов со своей паучьей армией."
@@ -1417,15 +1459,15 @@
       "roles": [
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Разведывайте вражескую половину карты и ставьте метки до начала драки. Не выдавайте себя ради одного удара.",
       "tracker": "https://dota2protracker.com/hero/Bounty%20Hunter",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Крадёт у врагов золото и получает дополнительную награду за их убийство."
@@ -1439,15 +1481,16 @@
         1,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Распределяйте иллюзии по линиям. Заранее сообщайте союзникам, когда закончится песня.",
       "tracker": "https://dota2protracker.com/hero/Naga%20Siren",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Пленит врагов своей песнью, выводя их из строя."
@@ -1461,15 +1504,16 @@
         2,
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B",
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Выдавливайте соперника с линии серией ядовитых атак. Не преследуйте его слишком далеко без обзора.",
       "tracker": "https://dota2protracker.com/hero/Viper",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Замедляет врагов и разъедает их защиту ядовитыми токсинами."
@@ -1483,15 +1527,16 @@
         1,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Управляйте медведем отдельно и не подставляйте самого героя. После победы в бою сразу давите строения.",
       "tracker": "https://dota2protracker.com/hero/Lone%20Druid",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Командует могучим духом-медведем."
@@ -1505,15 +1550,16 @@
         1,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": true,
       "visible": true,
       "description": "Меняйте оружие под дистанцию до цели. Перед затяжным боем проверьте, чем противник может прервать ваши способности.",
       "tracker": "https://dota2protracker.com/hero/Kez",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Мастер боевых искусств с двумя наборами оружия и способностей, благодаря которым он готов ко всему."
@@ -1527,15 +1573,16 @@
         2,
         4
       ],
-      "tier": "S",
+      "roleTiers": {
+        "2": "S",
+        "4": "S"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Готовьте два заклинания заранее. Следите за союзными оглушениями на других линиях, чтобы попасть Sun Strike.",
       "tracker": "https://dota2protracker.com/hero/Invoker",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Комбинирует три сферы, чтобы создать одно из десяти заклинаний. Может подбросить сразу несколько целей или добить врага на другом конце карты."
@@ -1549,15 +1596,16 @@
         2,
         1
       ],
-      "tier": "S",
+      "roleTiers": {
+        "2": "S",
+        "1": "S"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Разгоните скорость атаки на волне крипов перед дракой. Ставьте оглушение по направлению движения цели.",
       "tracker": "https://dota2protracker.com/hero/Lina",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Атакует и передвигается быстрее с каждой применённой способностью."
@@ -1571,15 +1619,16 @@
         4,
         5
       ],
-      "tier": "S",
+      "roleTiers": {
+        "4": "S",
+        "5": "S"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Оставайтесь за пределами первого врыва. Следите, кто из врагов только что использовал важное заклинание.",
       "tracker": "https://dota2protracker.com/hero/Rubick",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Крадёт вражеские заклинания и использует их сам."
@@ -1592,15 +1641,15 @@
       "roles": [
         2
       ],
-      "tier": "S",
+      "roleTiers": {
+        "2": "S"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Считайте ману на обратный прыжок. Между заклинаниями делайте обычную атаку, чтобы реализовать каждый заряд.",
       "tracker": "https://dota2protracker.com/hero/Storm%20Spirit",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Проносится молнией по карте в поисках битвы."
@@ -1613,15 +1662,15 @@
       "roles": [
         2
       ],
-      "tier": "A",
+      "roleTiers": {
+        "2": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Изматывайте соперника на линии и помогайте боковым линиям с руной. Берегите прыжок, пока враг может вас оглушить.",
       "tracker": "https://dota2protracker.com/hero/Queen%20of%20Pain",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Впрыгивает в бой, чтобы нанести огромный магический урон."
@@ -1634,15 +1683,15 @@
       "roles": [
         2
       ],
-      "tier": "A",
+      "roleTiers": {
+        "2": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Старайтесь поймать в Dream Coil мобильных героев. До врыва наметьте направление полёта сферы.",
       "tracker": "https://dota2protracker.com/hero/Puck",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Перемещается к магическому шару, уклоняется от атак и привязывает сразу нескольких врагов к одной точке."
@@ -1656,15 +1705,16 @@
         5,
         4
       ],
-      "tier": "A",
+      "roleTiers": {
+        "5": "A",
+        "4": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Замедляйте обоих противников на линии. Начинайте Freezing Field из-за деревьев после того, как враги потратят контроль.",
       "tracker": "https://dota2protracker.com/hero/Crystal%20Maiden",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Обездвиживает врагов льдом, восстанавливает ману союзникам и обрушивает на поле боя метель."
@@ -1678,15 +1728,16 @@
         4,
         5
       ],
-      "tier": "A",
+      "roleTiers": {
+        "4": "A",
+        "5": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Держите Hex на мобильную цель. Оглушение можно направить в землю так, чтобы шипы задели нескольких противников.",
       "tracker": "https://dota2protracker.com/hero/Lion",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Крадёт вражескую ману, чтобы применять свои способности."
@@ -1700,15 +1751,16 @@
         2,
         4
       ],
-      "tier": "A",
+      "roleTiers": {
+        "2": "A",
+        "4": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Проверяйте возвышенности молнией. Следите за драками на других линиях и помогайте добить отступающую цель.",
       "tracker": "https://dota2protracker.com/hero/Zeus",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Бьёт молниями врагов как вблизи, так и вдали."
@@ -1722,15 +1774,16 @@
         5,
         4
       ],
-      "tier": "A",
+      "roleTiers": {
+        "5": "A",
+        "4": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Бросайте бочку между двумя врагами и сразу накладывайте проклятие. Выберите укрытие для установки Death Ward.",
       "tracker": "https://dota2protracker.com/hero/Witch%20Doctor",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Призывает тотем смерти, наносящий значительный урон."
@@ -1743,15 +1796,15 @@
       "roles": [
         5
       ],
-      "tier": "A",
+      "roleTiers": {
+        "5": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Накладывайте щит на того, кто первым входит в драку. Цепной мороз особенно силён против пары стоящих рядом героев.",
       "tracker": "https://dota2protracker.com/hero/Lich",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Выпускает мощный ледяной шар, скачущий между врагами."
@@ -1765,15 +1818,16 @@
         5,
         4
       ],
-      "tier": "A",
+      "roleTiers": {
+        "5": "A",
+        "4": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Перекрывайте путь к башне огнём. Ледяную дорожку проще положить под замедление или союзное оглушение.",
       "tracker": "https://dota2protracker.com/hero/Jakiro",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Замораживает и обжигает врагов своими заклинаниями."
@@ -1787,15 +1841,16 @@
         4,
         5
       ],
-      "tier": "A",
+      "roleTiers": {
+        "4": "A",
+        "5": "A"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Связывайте противника, когда рядом есть союзник с уроном. После убийства ставьте змей возле башни.",
       "tracker": "https://dota2protracker.com/hero/Shadow%20Shaman",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Призывает могучих змеев, наносящих урон."
@@ -1809,15 +1864,16 @@
         2,
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B",
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Постепенно снижайте здоровье противников волнами. Применяйте косу, когда цель уже потеряла значительную часть здоровья.",
       "tracker": "https://dota2protracker.com/hero/Necrophos",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Одновременно лечит союзников и наносит урон врагам."
@@ -1831,15 +1887,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Следите, где цель была несколько секунд назад. Подготовьте поле в точке возвращения после Glimpse.",
       "tracker": "https://dota2protracker.com/hero/Disruptor",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Ловит врагов в свой статический шторм, накладывающий безмолвие."
@@ -1852,15 +1909,15 @@
       "roles": [
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Держитесь вне обзора, пока противник не выбрал цель. Во время действия False Promise успейте дать максимум лечения.",
       "tracker": "https://dota2protracker.com/hero/Oracle",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Меняет судьбы героев, защищая их и нанося урон заклинаниями."
@@ -1874,15 +1931,16 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Расставляйте заросли поперёк прохода. Оставляйте уход в тень для момента, когда противник переключится на вас.",
       "tracker": "https://dota2protracker.com/hero/Dark%20Willow",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Опутывает врагов колючками и обращает их в бегство. Уходит в тень, чтобы уклониться от ответного удара."
@@ -1895,15 +1953,15 @@
       "roles": [
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Подводите драку к башне и включайте взрывы. Контролируйте ману, чтобы не остаться без урона в конце боя.",
       "tracker": "https://dota2protracker.com/hero/Leshrac",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Наносит значительный урон в области вокруг себя."
@@ -1917,15 +1975,16 @@
         5,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Дождитесь врыва соперника и прервите ответные заклинания глобальным безмолвием.",
       "tracker": "https://dota2protracker.com/hero/Silencer",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Может обезмолвить всех врагов на карте."
@@ -1938,15 +1997,15 @@
       "roles": [
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Изгоняйте важную цель перед началом драки. Помните, что астрал может защитить врага от союзного заклинания.",
       "tracker": "https://dota2protracker.com/hero/Outworld%20Destroyer",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Может заточить героя в ином мире, сделав его неуязвимым."
@@ -1960,15 +2019,16 @@
         4,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Усильте магический урон по цели и дождитесь её фиксации перед Mystic Flare.",
       "tracker": "https://dota2protracker.com/hero/Skywrath%20Mage",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Наносит много магического урона одной цели."
@@ -1981,15 +2041,15 @@
       "roles": [
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Свяжите противников до призыва голема. После первого оглушения перекрывайте проход замедлением.",
       "tracker": "https://dota2protracker.com/hero/Warlock",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Призывает на свою сторону могучих демонов."
@@ -2003,15 +2063,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Приберегите Disruption для спасения от быстрого урона. Снимайте усиления с вражеского керри.",
       "tracker": "https://dota2protracker.com/hero/Shadow%20Demon",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Накапливает на врагах болезненный демонический яд."
@@ -2025,15 +2086,16 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Нанесите чернила на союзника перед его прыжком. После Soulbind направляйте заклинания в связанную пару.",
       "tracker": "https://dota2protracker.com/hero/Grimstroke",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Выводит врагов из строя одним взмахом кисти."
@@ -2047,15 +2109,16 @@
         1,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Используйте рикошет от крипа, чтобы заставить врага бежать к вам. Ультимейт раскрывается в бою против физического урона.",
       "tracker": "https://dota2protracker.com/hero/Muerta",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Устрашает врагов виртуозными выстрелами и бесплотным гневом."
@@ -2069,15 +2132,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Ищите цель рядом с вражеским керри. Старайтесь не перекрыть проклятием массовый урон союзников.",
       "tracker": "https://dota2protracker.com/hero/Winter%20Wyvern",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Вынуждает врагов атаковать их же соратника."
@@ -2091,15 +2155,16 @@
         2,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Заранее займите позицию за деревьями и меняйте её между сериями заклинаний.",
       "tracker": "https://dota2protracker.com/hero/Tinker",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Уничтожает врагов полчищами своих механизмов."
@@ -2113,15 +2178,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Цельтесь в место, где начнётся драка. Ice Blast особенно опасен для героев, которые полагаются на лечение.",
       "tracker": "https://dota2protracker.com/hero/Ancient%20Apparition",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Запускает ледяной снаряд через всю карту. Попавшие под взрыв враги теряют возможность лечиться."
@@ -2134,15 +2200,15 @@
       "roles": [
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Давайте щит союзному инициатору. Стягивайте противников на стену, когда они сгруппируются.",
       "tracker": "https://dota2protracker.com/hero/Dark%20Seer",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Стягивает врагов в точку и манипулирует их местоположением."
@@ -2156,15 +2222,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Подберите нейтрального крипа под задачу на линии. В драке держите дистанцию для усиленных атак.",
       "tracker": "https://dota2protracker.com/hero/Enchantress",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Переманивает нейтральных крипов на свою сторону."
@@ -2178,15 +2245,16 @@
         4,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Заряжайте волну из тумана войны. Восполняйте ману союзнику, который часто использует заклинания.",
       "tracker": "https://dota2protracker.com/hero/Keeper%20of%20the%20Light",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Мгновенно восполняет ману союзников."
@@ -2199,15 +2267,15 @@
       "roles": [
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Соберите крипов с полезными аурами и объединитесь с командой для раннего сноса башен.",
       "tracker": "https://dota2protracker.com/hero/Chen",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Обращает крипов в свою веру и ведёт их в бой."
@@ -2221,15 +2289,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Заряжайте кнут из укрытия. Останьтесь рядом с союзником, которому может понадобиться спасение.",
       "tracker": "https://dota2protracker.com/hero/Ringmaster",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Управляет ходом битвы, устрашая и завораживая соперников."
@@ -2243,15 +2312,16 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "На линии помогайте партнёру удерживать удобную позицию. Перед выходом на другую линию поставьте обзор на реке.",
       "tracker": "https://dota2protracker.com/hero/Bex%20%26%20Bogg",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Обращается огромным шаром смерти и вселенского ужаса."
@@ -2266,15 +2336,17 @@
         3,
         1
       ],
-      "tier": "S",
+      "roleTiers": {
+        "5": "S",
+        "3": "S",
+        "1": "S"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": true,
       "visible": true,
       "description": "Снимайте оглушение с союзника щитом и восстанавливайте ему здоровье с помощью Mist Coil. Под ультимейтом можно первым зайти на возвышенность.",
       "tracker": "https://dota2protracker.com/hero/Abaddon",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Снимает оглушения с союзников и закрывает их щитом. Под действием ультимейта восстанавливает здоровье от входящего урона."
@@ -2289,15 +2361,17 @@
         1,
         4
       ],
-      "tier": "S",
+      "roleTiers": {
+        "2": "S",
+        "1": "S",
+        "4": "S"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Ищите угол, под которым за противником окажется дерево или крип. После связки сосредоточьте огонь на одной цели.",
       "tracker": "https://dota2protracker.com/hero/Windranger",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Осыпает одну цель стремительным градом стрел."
@@ -2310,15 +2384,15 @@
       "roles": [
         2
       ],
-      "tier": "S",
+      "roleTiers": {
+        "2": "S"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Отрежьте отступление ремнантом. Сохраните один заряд рывка для выхода после быстрой серии заклинаний.",
       "tracker": "https://dota2protracker.com/hero/Void%20Spirit",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Атакует врагов, то и дело покидая мир смертных."
@@ -2332,15 +2406,16 @@
         3,
         2
       ],
-      "tier": "A",
+      "roleTiers": {
+        "3": "A",
+        "2": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Поддерживайте Empower на керри. Перед врывом решите, в какую сторону увезёте соперников.",
       "tracker": "https://dota2protracker.com/hero/Magnus",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Врывается в гущу врагов и сносит их своим рогом."
@@ -2353,15 +2428,15 @@
       "roles": [
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Начинайте подготовку ультимейта вне обзора. После прыжка выстройте врагов в линию для оглушения.",
       "tracker": "https://dota2protracker.com/hero/Sand%20King",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Оглушает врагов, прорываясь через землю под ними."
@@ -2375,15 +2450,16 @@
         3,
         4
       ],
-      "tier": "A",
+      "roleTiers": {
+        "3": "A",
+        "4": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Следите за заклинаниями, которые прерывают Black Hole. Иногда достаточно поймать одного ключевого героя.",
       "tracker": "https://dota2protracker.com/hero/Enigma",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Затягивает врагов в чёрную дыру, нанося им урон."
@@ -2397,15 +2473,16 @@
         4,
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "4": "A",
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Держитесь в радиусе прыжка от союзника и перебрасывайте врага в сторону своей команды.",
       "tracker": "https://dota2protracker.com/hero/Marci",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Скачет по полю боя и отбрасывает врагов стремительными атаками."
@@ -2420,15 +2497,17 @@
         3,
         4
       ],
-      "tier": "A",
+      "roleTiers": {
+        "1": "A",
+        "3": "A",
+        "4": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Разведывайте карту пеньками. Подключайтесь к драке за спиной врага, когда он уже потратил способ отступления.",
       "tracker": "https://dota2protracker.com/hero/Nature%27s%20Prophet",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Телепортируется в любую точку карты."
@@ -2442,15 +2521,16 @@
         2,
         3
       ],
-      "tier": "A",
+      "roleTiers": {
+        "2": "A",
+        "3": "A"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Выбирайте для драки место у стен. После отскока можно оглушить ту же цель ещё раз.",
       "tracker": "https://dota2protracker.com/hero/Pangolier",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Скачет и катается по полю боя, сдерживая врагов."
@@ -2464,15 +2544,16 @@
         5,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Следите за здоровьем союзников с безопасной дистанции. Лечите героя рядом с группой крипов, чтобы нанести больше урона.",
       "tracker": "https://dota2protracker.com/hero/Dazzle",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Могучий лекарь, способный ненадолго отложить смерть."
@@ -2485,15 +2566,15 @@
       "roles": [
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Подходите к цели незаметно. Включайте панцирь в зоне массового урона противника, чтобы прервать его действия.",
       "tracker": "https://dota2protracker.com/hero/Nyx%20Assassin",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Отражает урон и оглушает врагов."
@@ -2507,15 +2588,16 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Оставайтесь на расстоянии от центра драки. Направляйте следующие выстрелы на пути отхода врагов.",
       "tracker": "https://dota2protracker.com/hero/Snapfire",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Подавляет врагов тяжёлой артиллерией и верным ящером."
@@ -2529,15 +2611,16 @@
         2,
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B",
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Выходите на башню вместе с волной крипов и духами. Поддерживайте связь сразу с несколькими целями.",
       "tracker": "https://dota2protracker.com/hero/Death%20Prophet",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Призывает в бой армию призраков."
@@ -2550,15 +2633,15 @@
       "roles": [
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": true,
       "visible": true,
       "description": "Проверяйте подходы к башне призванными существами. Оставляйте рёв для героя, которого сложно удержать на месте.",
       "tracker": "https://dota2protracker.com/hero/Beastmaster",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Призывает зверей к себе на помощь."
@@ -2571,15 +2654,15 @@
       "roles": [
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Усыпите героя, способного сбить ваш ультимейт, и удерживайте основную цель из тумана войны.",
       "tracker": "https://dota2protracker.com/hero/Bane",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Усыпляет одного противника и удерживает другого в тисках кошмара, похищая его ману."
@@ -2593,15 +2676,16 @@
         5,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 1,
       "melee": false,
       "visible": true,
       "description": "Ставьте змей на подходах к объектам. Противнику будет сложнее незаметно начать драку.",
       "tracker": "https://dota2protracker.com/hero/Venomancer",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Наносит периодический урон ядовитыми атаками."
@@ -2615,15 +2699,16 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Минируйте узкие подходы к объектам. Прыгайте, когда команда уже рядом и готова продолжить атаку.",
       "tracker": "https://dota2protracker.com/hero/Techies",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Застаёт врагов врасплох невидимыми минами и взрывными атаками."
@@ -2637,15 +2722,16 @@
         3,
         4
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "4": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Перелетайте через препятствия и вытаскивайте ключевую цель к союзникам. Проверьте путь отхода до прыжка.",
       "tracker": "https://dota2protracker.com/hero/Batrider",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Перелетает через препятствия и вытаскивает противника из-за спин союзников огненным лассо."
@@ -2658,15 +2744,15 @@
       "roles": [
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Заранее договоритесь с напарником о точке перелёта. Учитывайте, насколько безопасным останется место возвращения.",
       "tracker": "https://dota2protracker.com/hero/Io",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Связывается с союзниками, чтобы усилить их."
@@ -2679,15 +2765,15 @@
       "roles": [
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": true,
       "visible": true,
       "description": "Разделяйте героев для фарма и собирайте их на одной цели. Отводите раненого клона сразу после получения урона.",
       "tracker": "https://dota2protracker.com/hero/Meepo",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Управляет несколькими клонами, которые опутывают врагов сетями и телепортируются друг к другу."
@@ -2701,15 +2787,16 @@
         3,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Не тратьте оглушения обоих гаргулий одновременно. Сохраняйте между ними паузу для непрерывного контроля.",
       "tracker": "https://dota2protracker.com/hero/Visage",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Разведывает территорию и нападает своими гаргульями."
@@ -2722,15 +2809,15 @@
       "roles": [
         3
       ],
-      "tier": "B",
+      "roleTiers": {
+        "3": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": true,
       "visible": true,
       "description": "Разделитесь до того, как получите долгий контроль. Поднимайте в воздух опасного врага, пока команда разбирается с остальными.",
       "tracker": "https://dota2protracker.com/hero/Brewmaster",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Разделяется на четырёх духов-элементалей с уникальными способностями."
@@ -2744,15 +2831,16 @@
         1,
         2
       ],
-      "tier": "B",
+      "roleTiers": {
+        "1": "B",
+        "2": "B"
+      },
+      "guides": [],
       "complexity": 3,
       "melee": false,
       "visible": true,
       "description": "Посылайте двойника на опасные линии. Расставляйте искры вокруг места, где ожидаете драку.",
       "tracker": "https://dota2protracker.com/hero/Arc%20Warden",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Создаёт управляемого двойника, чтобы сражаться сразу на двух линиях или атаковать одну цель с двух сторон."
@@ -2767,15 +2855,17 @@
         4,
         5
       ],
-      "tier": "B",
+      "roleTiers": {
+        "2": "B",
+        "4": "B",
+        "5": "B"
+      },
+      "guides": [],
       "complexity": 2,
       "melee": false,
       "visible": true,
       "description": "Поставьте тотем в стороне от драки. Астральная форма помогает спасти союзника от атак или усилить магический урон по врагу.",
       "tracker": "https://dota2protracker.com/hero/Pugna",
-      "steam": "",
-      "guidePatch": "",
-      "guideDate": "",
       "portrait": "",
       "art": "",
       "summary": "Высасывает из врага жизнь, чтобы излечиться самому."

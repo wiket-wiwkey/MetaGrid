@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { art, icons, roles, portrait, type Hero } from './model'
+import { art, heroTier, icons, portrait, roles, sortedRoles, tierFor, type Hero } from './model'
 import crops from './crops.json'
 
 export function Rank({ tier }: { tier: string }) {
@@ -11,7 +11,7 @@ export function Rank({ tier }: { tier: string }) {
     </span>
   )
 }
-function Preview({ hero: h, anchor }: { hero: Hero; anchor: HTMLElement }) {
+function Preview({ hero: h, role, anchor }: { hero: Hero; role: number; anchor: HTMLElement }) {
   const popup = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const box = popup.current!
@@ -29,19 +29,27 @@ function Preview({ hero: h, anchor }: { hero: Hero; anchor: HTMLElement }) {
     }
     box.style.left = x + 'px'
     box.style.top = Math.max(10, Math.min(innerHeight - height - 10, y)) + 'px'
-  }, [h, anchor])
+  }, [h, role, anchor])
+  const tier = heroTier(h, role)
   return createPortal(
     <div role="tooltip" id={'tip-' + h.id} ref={popup} className={'peek attr-' + h.attr}>
       <div className="peek-top">
         <img className="peek-art" alt="" src={art(h)} onError={(e) => (e.currentTarget.hidden = true)} />
         <div className="peek-title">
-          <Rank tier={h.tier} />
+          <Rank tier={tier} />
           <img alt="" className="attribute" src={'/icons/' + icons[h.attr] + '.png'} />
         </div>
         <strong>{h.name}</strong>
       </div>
       <div className="peek-body">
-        <span>{h.roles.map((r) => roles[r]).join(' · ')}</span>
+        <div className="peekRoles">
+          {sortedRoles(h).map((r) => (
+            <span key={r} className={role === r ? 'current' : ''}>
+              {roles[r]}
+              <Rank tier={tierFor(h, r)} />
+            </span>
+          ))}
+        </div>
         {h.summary.trim() && <p>{h.summary}</p>}
       </div>
     </div>,
@@ -51,15 +59,17 @@ function Preview({ hero: h, anchor }: { hero: Hero; anchor: HTMLElement }) {
 
 interface Props {
   h: Hero
+  role: number
   muted: boolean
   badges: boolean
   go: (e: MouseEvent<HTMLAnchorElement>) => void
   children: ReactNode
 }
-export function HeroTile({ h, muted, badges, go, children }: Props) {
+export function HeroTile({ h, role, muted, badges, go, children }: Props) {
   const anchor = useRef<HTMLElement>(null)
   const [active, setActive] = useState(false)
   const [show, setShow] = useState(false)
+  const tier = heroTier(h, role)
   useEffect(() => {
     if (!active) return
     const id = window.setTimeout(() => setShow(true), 225)
@@ -103,7 +113,7 @@ export function HeroTile({ h, muted, badges, go, children }: Props) {
       <a
         href={'/hero/' + h.id}
         onClick={go}
-        aria-label={h.tier ? h.name + ' · Тир ' + h.tier : h.name}
+        aria-label={tier ? h.name + ' · Тир ' + tier : h.name}
         aria-describedby={show ? 'tip-' + h.id : undefined}
       >
         <img
@@ -119,11 +129,11 @@ export function HeroTile({ h, muted, badges, go, children }: Props) {
           alt=""
           loading="lazy"
         />
-        {badges && <Rank tier={h.tier} />}
+        {badges && <Rank tier={tier} />}
         <span className="caption">{h.name}</span>
       </a>
       {children}
-      {show && anchor.current && <Preview hero={h} anchor={anchor.current} />}
+      {show && anchor.current && <Preview hero={h} role={role} anchor={anchor.current} />}
     </article>
   )
 }

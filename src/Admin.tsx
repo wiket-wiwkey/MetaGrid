@@ -1,7 +1,17 @@
 import Brand from './Brand'
 import patchDates from './patchDates.json'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Download, Upload, LockKeyhole, EyeOff, Save, LogOut } from 'lucide-react'
+import {
+  ArrowLeft,
+  Download,
+  Upload,
+  LockKeyhole,
+  EyeOff,
+  Save,
+  LogOut,
+  Plus,
+  Trash2,
+} from 'lucide-react'
 import {
   attributes,
   roles,
@@ -11,6 +21,10 @@ import {
   validate,
   upgrade,
   byName,
+  heroTier,
+  sortedRoles,
+  tierFor,
+  type Guide,
   type Hero,
   type Publication,
   type Catalog,
@@ -60,6 +74,34 @@ export default function Admin() {
   }
   function update(values: Partial<Hero>) {
     change({ heroes: data.heroes.map((h) => (h === hero ? { ...hero, ...values } : h)) })
+  }
+  function setTier(role: number, tier: string) {
+    const roleTiers = { ...hero.roleTiers }
+    if (tier) roleTiers[role] = tier
+    else delete roleTiers[role]
+    update({ roleTiers })
+  }
+  function toggleRole(role: number) {
+    if (hero.roles.includes(role)) {
+      const roleTiers = { ...hero.roleTiers }
+      delete roleTiers[role]
+      update({
+        roles: hero.roles.filter((r) => r !== role),
+        roleTiers,
+        guides: hero.guides.filter((g) => g.role !== role),
+      })
+    } else {
+      update({ roles: [...hero.roles, role].sort((a, b) => a - b) })
+    }
+  }
+  function addGuide(role: number) {
+    update({ guides: [...hero.guides, { role, url: '', patch: '', date: '' }] })
+  }
+  function changeGuide(index: number, values: Partial<Guide>) {
+    update({ guides: hero.guides.map((g, i) => (i === index ? { ...g, ...values } : g)) })
+  }
+  function removeGuide(index: number) {
+    update({ guides: hero.guides.filter((_, i) => i !== index) })
   }
   function backup() {
     const a = document.createElement('a')
@@ -155,6 +197,7 @@ export default function Admin() {
       </main>
     )
   const results = data.heroes.filter((h) => matches(h, query)).sort(byName)
+  const roleList = sortedRoles(hero)
   return (
     <main className="admin wrap">
       <div className="adminHead">
@@ -213,14 +256,22 @@ export default function Admin() {
           <div className="roster">
             {results.length === 0
               ? 'Нет совпадений'
-              : results.map((h) => (
-                  <button key={h.id} className={h === hero ? 'chosen' : ''} onClick={() => select(h.id)}>
-                    <img src={portrait(h)} alt="" />
-                    {h.name}
-                    {!h.visible && <EyeOff />}
-                    {h.tier && <span className={'rank rank-' + h.tier}>{h.tier}</span>}
-                  </button>
-                ))}
+              : results.map((h) => {
+                  const rank = heroTier(h)
+                  return (
+                    <button
+                      key={h.id}
+                      type="button"
+                      className={h === hero ? 'chosen' : ''}
+                      onClick={() => select(h.id)}
+                    >
+                      <img src={portrait(h)} alt="" />
+                      {h.name}
+                      {!h.visible && <EyeOff />}
+                      {rank && <span className={'rank rank-' + rank}>{rank}</span>}
+                    </button>
+                  )
+                })}
           </div>
         </aside>
         <fieldset disabled={busy} className="panel editor">
@@ -247,23 +298,6 @@ export default function Admin() {
                 ))}
               </select>
             </label>
-            <div>
-              <small>Тир</small>
-              <div className="choices">
-                {tiers.map((t) => (
-                  <button
-                    key={t}
-                    aria-pressed={hero.tier === t}
-                    onClick={() => update({ tier: hero.tier === t ? '' : t })}
-                  >
-                    <span className={'rank rank-' + t}>{t}</span>
-                  </button>
-                ))}
-                <button aria-pressed={!hero.tier} onClick={() => update({ tier: '' })}>
-                  Без тира
-                </button>
-              </div>
-            </div>
             {input('Псевдонимы через пробел', 'aliases')}
           </div>
           <div>
@@ -273,20 +307,49 @@ export default function Admin() {
                 i === 0 ? null : (
                   <button
                     key={i}
+                    type="button"
                     aria-pressed={hero.roles.includes(i)}
-                    onClick={() =>
-                      update({
-                        roles: hero.roles.includes(i)
-                          ? hero.roles.filter((r) => r !== i)
-                          : [...hero.roles, i],
-                      })
-                    }
+                    onClick={() => toggleRole(i)}
                   >
                     {name}
                   </button>
                 ),
               )}
             </div>
+          </div>
+          <div>
+            <small>Тир по позициям</small>
+            {roleList.length ? (
+              <div className="roleTiers">
+                {roleList.map((role) => {
+                  const tier = tierFor(hero, role)
+                  return (
+                    <div className="roleTier" key={role}>
+                      <b>{roles[role]}</b>
+                      <div className="choices">
+                        {tiers.map((t) => (
+                          <button
+                            key={t}
+                            type="button"
+                            title={'Тир ' + t}
+                            aria-label={roles[role] + ': тир ' + t}
+                            aria-pressed={tier === t}
+                            onClick={() => setTier(role, tier === t ? '' : t)}
+                          >
+                            <span className={'rank rank-' + t}>{t}</span>
+                          </button>
+                        ))}
+                        <button type="button" aria-pressed={!tier} onClick={() => setTier(role, '')}>
+                          Без тира
+                        </button>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <p className="hint">Сначала выберите хотя бы одну позицию.</p>
+            )}
           </div>
           <label>
             Краткое описание при наведении
@@ -307,50 +370,91 @@ export default function Admin() {
               onChange={(e) => update({ description: e.target.value })}
             />
           </label>
-          <label>
-            Руководство в Steam
-            <input
-              placeholder="https://steamcommunity.com/sharedfiles/filedetails/?id=…"
-              value={hero.steam}
-              onChange={(e) => {
-                const steam = e.target.value.trim()
-                const firstLink = steam && !hero.steam && !hero.guidePatch && !hero.guideDate
-                update(
-                  firstLink
-                    ? { steam, guidePatch: data.patch, guideDate: releaseDate(data.patch) }
-                    : { steam },
+          <div className="guideEditor">
+            <small>Руководства по позициям</small>
+            {roleList.length ? (
+              roleList.map((role) => {
+                const guides = hero.guides
+                  .map((guide, index) => ({ guide, index }))
+                  .filter(({ guide }) => guide.role === role)
+                return (
+                  <div className="guideRole" key={role}>
+                    <div className="guideRoleHead">
+                      <b>{roles[role]}</b>
+                      <button type="button" className="ghost" onClick={() => addGuide(role)}>
+                        <Plus />
+                        Добавить руководство
+                      </button>
+                    </div>
+                    {guides.length ? (
+                      guides.map(({ guide, index }) => (
+                        <div className="guideRow" key={index}>
+                          <label className="guideUrl">
+                            Ссылка в Steam
+                            <input
+                              placeholder="https://steamcommunity.com/sharedfiles/filedetails/?id=…"
+                              value={guide.url}
+                              onChange={(e) => {
+                                const url = e.target.value.trim()
+                                const firstLink = url && !guide.url && !guide.patch && !guide.date
+                                changeGuide(
+                                  index,
+                                  firstLink
+                                    ? { url, patch: data.patch, date: releaseDate(data.patch) }
+                                    : { url },
+                                )
+                              }}
+                            />
+                          </label>
+                          <label className="guidePatch">
+                            Патч
+                            <input
+                              value={guide.patch}
+                              placeholder="7.42a"
+                              list="versions"
+                              maxLength={20}
+                              autoComplete="off"
+                              onChange={(e) =>
+                                changeGuide(index, {
+                                  patch: e.target.value,
+                                  date: releaseDate(e.target.value),
+                                })
+                              }
+                            />
+                          </label>
+                          <label className="guideDate">
+                            Дата выхода
+                            <input
+                              type="date"
+                              value={guide.date}
+                              onChange={(e) => changeGuide(index, { date: e.target.value })}
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            className="guideRemove"
+                            title="Удалить руководство"
+                            aria-label={'Удалить руководство · ' + roles[role]}
+                            onClick={() => removeGuide(index)}
+                          >
+                            <Trash2 />
+                          </button>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="hint">Руководств для этой позиции пока нет.</p>
+                    )}
+                  </div>
                 )
-              }}
-            />
-          </label>
-          <div className="adminGrid">
-            <label>
-              Патч руководства
-              <input
-                value={hero.guidePatch}
-                placeholder="Например, 7.42a"
-                list="versions"
-                maxLength={20}
-                autoComplete="off"
-                onChange={(e) => {
-                  const guidePatch = e.target.value
-                  update({ guidePatch, guideDate: releaseDate(guidePatch) })
-                }}
-              />
-              <datalist id="versions">
-                {Object.keys(patchDates).map((number) => (
-                  <option key={number} value={number} />
-                ))}
-              </datalist>
-            </label>
-            <label>
-              Дата выхода патча
-              <input
-                type="date"
-                value={hero.guideDate}
-                onChange={(e) => update({ guideDate: e.target.value })}
-              />
-            </label>
+              })
+            ) : (
+              <p className="hint">Сначала выберите хотя бы одну позицию.</p>
+            )}
+            <datalist id="versions">
+              {Object.keys(patchDates).map((number) => (
+                <option key={number} value={number} />
+              ))}
+            </datalist>
           </div>
           {input('Dota2ProTracker', 'tracker')}
           <details>
