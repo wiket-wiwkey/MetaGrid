@@ -67,13 +67,25 @@ interface Props {
 }
 export function HeroTile({ h, role, muted, badges, go, children }: Props) {
   const anchor = useRef<HTMLElement>(null)
+  const timer = useRef(0)
   const [active, setActive] = useState(false)
   const [show, setShow] = useState(false)
   const tier = heroTier(h, role)
+  function hide() {
+    window.clearTimeout(timer.current)
+    timer.current = 0
+    setActive(false)
+    setShow(false)
+  }
   useEffect(() => {
     if (!active) return
-    const id = window.setTimeout(() => setShow(true), 225)
+    timer.current = window.setTimeout(() => {
+      timer.current = 0
+      setShow(true)
+    }, 225)
     const close = () => {
+      window.clearTimeout(timer.current)
+      timer.current = 0
       setActive(false)
       setShow(false)
     }
@@ -85,17 +97,14 @@ export function HeroTile({ h, role, muted, badges, go, children }: Props) {
     window.addEventListener('resize', close)
     window.addEventListener('blur', close)
     return () => {
-      clearTimeout(id)
+      window.clearTimeout(timer.current)
+      timer.current = 0
       window.removeEventListener('keydown', key)
       window.removeEventListener('scroll', close)
       window.removeEventListener('resize', close)
       window.removeEventListener('blur', close)
     }
   }, [active])
-  function hide() {
-    setActive(false)
-    setShow(false)
-  }
   return (
     <article
       ref={anchor}

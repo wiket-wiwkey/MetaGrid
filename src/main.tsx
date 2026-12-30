@@ -1,5 +1,6 @@
 import Brand from './Brand'
 import { HeroTile, Rank } from './HeroTile'
+import Matchups from './MatchupPanel'
 import Atmosphere, { type EffectMode } from './Atmosphere'
 import { useEffect, useRef, useState, lazy, Suspense, type ReactNode, type MouseEvent } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -385,15 +386,7 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
                 <div className="eyebrow">
                   <Attribute id={hero.attr} />
                 </div>
-                <h1>
-                  {hero.name.includes(' ') ? (
-                    <>
-                      {hero.name.slice(0, hero.name.lastIndexOf(' '))} <em>{hero.name.split(' ').pop()}</em>
-                    </>
-                  ) : (
-                    hero.name
-                  )}
-                </h1>
+                <h1>{hero.name}</h1>
                 <div className="roleNames">
                   {sortedRoles(hero).map((r) => {
                     const Icon = roleIcons[r]
@@ -442,6 +435,7 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
                   </div>
                 )}
               </div>
+              <Matchups hero={hero} heroes={data.heroes} go={go} />
             </div>
           </div>
         </main>
