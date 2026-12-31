@@ -1,13 +1,24 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { MIN_GAMES, MIN_MATCHES, formatDelta, matchupsFor, plural } from '../src/matchups.ts'
+import {
+  MATCHUP_WINDOW_DAYS,
+  MIN_GAMES,
+  MIN_MATCHES,
+  bucketFor,
+  formatDelta,
+  matchupsFor,
+  plural,
+} from '../src/matchups.ts'
+import { bestRoles, highlightedRoles } from '../src/model.ts'
 
 const catalog = JSON.parse(readFileSync(new URL('../src/defaults.json', import.meta.url)))
 const raw = JSON.parse(readFileSync(new URL('../src/matchups.json', import.meta.url)))
 const heroes = new Map(catalog.heroes.map((h) => [h.id, h]))
 
 test('Статистика противостояний покрывает все позиции каталога', () => {
+  assert.equal(raw.windowDays, 14)
+  assert.equal(MATCHUP_WINDOW_DAYS, 14)
   assert.equal(raw.minGames, 100)
   assert.equal(raw.minMatches, 100)
   assert.equal(MIN_GAMES, 100)
@@ -19,12 +30,17 @@ test('Статистика противостояний покрывает вс�
     for (const role of hero.roles) {
       const item = data[role]
       assert.ok(item, `нет позиции ${hero.id}:${role}`)
-      assert.equal(typeof item.games, 'number')
-      assert.ok(item.games >= 0)
-      if (item.games < MIN_GAMES) {
-        assert.deepEqual(item.synergy, [])
-        assert.deepEqual(item.counter, [])
-        assert.deepEqual(item.weak, [])
+      assert.equal(typeof item.all.games, 'number')
+      assert.ok(item.all.games >= 0)
+      assert.deepEqual(Object.keys(item.p).map(Number).sort((a, b) => a - b), [1, 2, 3, 4, 5])
+      for (const pos of [1, 2, 3, 4, 5]) {
+        assert.equal(typeof item.p[pos].games, 'number')
+        assert.ok(item.p[pos].games >= 0)
+      }
+      if (item.all.games < MIN_GAMES) {
+        for (const bucket of [item.all, ...Object.values(item.p)]) {
+          for (const key of ['sg', 'sb', 'eg', 'eb']) assert.deepEqual(bucket[key], [])
+        }
       }
       roles++
     }
@@ -36,34 +52,87 @@ test('Статистика противостояний покрывает вс�
   assert.equal(roles, 218)
   assert.equal(matchupsFor('mars', 3), matchupsFor('mars', 3))
   assert.equal(matchupsFor('mars', 1), undefined)
+  assert.equal(bucketFor('mars', 3, 0), matchupsFor('mars', 3)?.all)
+  assert.equal(bucketFor('mars', 3, 4), matchupsFor('mars', 3)?.positions[4])
 })
 
 test('Пары в выборке существуют, набрали минимум матчей и отсортированы', () => {
-  for (const [heroId, roles] of Object.entries(raw.heroes)) {
-    for (const [role, item] of Object.entries(roles)) {
-      for (const key of ['synergy', 'counter', 'weak']) {
-        const rows = item[key]
-        assert.ok(Array.isArray(rows))
-        assert.ok(rows.length <= 6, `${heroId}:${role} ${key}: ${rows.length}`)
-        for (const [id, matches, delta] of rows) {
-          assert.ok(heroes.has(id), `неизвестный герой ${id} в ${heroId}:${role}`)
-          assert.ok(Number.isInteger(matches) && matches >= MIN_MATCHES, `${heroId}:${role} ${key}`)
-          assert.equal(typeof delta, 'number')
-          assert.ok(Number.isFinite(delta))
+  for (const hero of catalog.heroes) {
+    for (const role of hero.roles) {
+      const data = matchupsFor(hero.id, role)
+      assert.ok(data)
+      for (const [label, bucket, position] of [
+        ['all', data.all, 0],
+        ...Object.entries(data.positions).map(([pos, value]) => ['pos ' + pos, value, Number(pos)]),
+      ]) {
+        for (const [key, good] of [
+          ['synergyGood', true],
+          ['synergyBad', false],
+          ['enemyGood', true],
+          ['enemyBad', false],
+        ]) {
+          const rows = bucket[key]
+          assert.ok(Array.isArray(rows))
+          assert.ok(rows.length <= 6, `${hero.id}:${role} ${label} ${key}: ${rows.length}`)
+          for (const entry of rows) {
+            assert.ok(heroes.has(entry.id), `неизвестный герой ${entry.id} в ${hero.id}:${role}`)
+            assert.ok(
+              Number.isInteger(entry.matches) && entry.matches >= MIN_MATCHES,
+              `${hero.id}:${role} ${label} ${key}`,
+            )
+            assert.equal(typeof entry.delta, 'number')
+            assert.ok(Number.isFinite(entry.delta))
+            assert.ok(good ? entry.delta > 0 : entry.delta < 0, `${hero.id}:${role} ${label} ${key} знак дельты`)
+            assert.ok(entry.positions.length > 0, `${hero.id}:${role} ${label} ${key} позиции`)
+            let sum = 0
+            let previous = Infinity
+            for (const pos of entry.positions) {
+              assert.ok(Number.isInteger(pos.role) && pos.role >= 1 && pos.role <= 5)
+              assert.ok(Number.isInteger(pos.matches) && pos.matches > 0)
+              assert.ok(pos.matches <= previous, `${hero.id}:${role} ${label} ${key} порядок позиций`)
+              previous = pos.matches
+              sum += pos.matches
+              if (position) assert.equal(pos.role, position)
+            }
+            if (position) assert.deepEqual(entry.positions, [{ role: position, matches: entry.matches }])
+            if (!position) assert.equal(sum, entry.matches, `${hero.id}:${role} ${label} ${key} сумма позиций`)
+          }
+          const deltas = rows.map((entry) => entry.delta)
+          const sorted = [...deltas].sort((a, b) => (good ? b - a : a - b))
+          assert.deepEqual(deltas, sorted, `${hero.id}:${role} ${label} ${key} порядок`)
         }
-        const deltas = rows.map((row) => row[2])
-        const sorted = [...deltas].sort((a, b) => (key === 'weak' ? a - b : b - a))
-        assert.deepEqual(deltas, sorted, `${heroId}:${role} ${key} порядок`)
       }
     }
   }
-  assert.equal(matchupsFor('mars', 3)?.synergy.length, 6)
-  assert.equal(matchupsFor('mars', 3)?.counter.length, 6)
-  assert.ok((matchupsFor('mars', 3)?.weak.length ?? 0) >= 1)
-  const naga = matchupsFor('naga_siren', 5)
+  const mars = matchupsFor('mars', 3)
+  assert.ok(mars)
+  assert.equal(mars.all.synergyGood.length, 6)
+  assert.equal(mars.all.synergyBad.length, 6)
+  assert.equal(mars.all.enemyGood.length, 6)
+  assert.equal(mars.all.enemyBad.length, 6)
+  assert.ok(mars.positions[4].synergyGood.length >= 1)
+  assert.ok(mars.positions[4].enemyGood.every((entry) => entry.positions[0].role === 4))
+  const naga = bucketFor('naga_siren', 5)
   assert.ok(naga && naga.games < MIN_GAMES)
+  const naga4 = bucketFor('naga_siren', 5, 4)
+  assert.ok(naga4 && naga4.games < MIN_GAMES && naga4.synergyGood.length === 0)
   const lina = matchupsFor('lina', 1)
-  assert.ok(lina && lina.games < MIN_GAMES)
+  assert.ok(lina && lina.all.games < MIN_GAMES)
+})
+
+test('Подсветка лучшей позиции работает и без выбранного фильтра', () => {
+  const mars = heroes.get('mars')
+  assert.deepEqual(bestRoles(mars), [3])
+  assert.deepEqual(highlightedRoles(mars, 0), [3])
+  assert.deepEqual(highlightedRoles(mars, 3), [3])
+  const synthetic = {
+    ...mars,
+    roles: [1, 3, 4],
+    roleTiers: { 1: 'B', 3: 'S', 4: 'S' },
+  }
+  assert.deepEqual(bestRoles(synthetic), [3, 4])
+  assert.deepEqual(highlightedRoles(synthetic, 0), [3, 4])
+  assert.deepEqual(highlightedRoles(synthetic, 1), [1])
 })
 
 test('Формат винрейта и склонения', () => {

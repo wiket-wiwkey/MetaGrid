@@ -1,6 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { art, heroTier, icons, portrait, roles, sortedRoles, tierFor, type Hero } from './model'
+import {
+  art,
+  heroTier,
+  highlightedRoles,
+  icons,
+  portrait,
+  roles,
+  sortedRoles,
+  tierFor,
+  type Hero,
+} from './model'
 import crops from './crops.json'
 
 export function Rank({ tier }: { tier: string }) {
@@ -11,7 +21,19 @@ export function Rank({ tier }: { tier: string }) {
     </span>
   )
 }
-function Preview({ hero: h, role, anchor }: { hero: Hero; role: number; anchor: HTMLElement }) {
+export function HeroPeek({
+  hero: h,
+  role,
+  anchor,
+  id,
+  children,
+}: {
+  hero: Hero
+  role: number
+  anchor: HTMLElement
+  id: string
+  children?: ReactNode
+}) {
   const popup = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const box = popup.current!
@@ -29,10 +51,11 @@ function Preview({ hero: h, role, anchor }: { hero: Hero; role: number; anchor: 
     }
     box.style.left = x + 'px'
     box.style.top = Math.max(10, Math.min(innerHeight - height - 10, y)) + 'px'
-  }, [h, role, anchor])
+  }, [h, role, anchor, children])
   const tier = heroTier(h, role)
+  const current = highlightedRoles(h, role)
   return createPortal(
-    <div role="tooltip" id={'tip-' + h.id} ref={popup} className={'peek attr-' + h.attr}>
+    <div role="tooltip" id={id} ref={popup} className={'peek attr-' + h.attr}>
       <div className="peek-top">
         <img className="peek-art" alt="" src={art(h)} onError={(e) => (e.currentTarget.hidden = true)} />
         <div className="peek-title">
@@ -44,13 +67,14 @@ function Preview({ hero: h, role, anchor }: { hero: Hero; role: number; anchor: 
       <div className="peek-body">
         <div className="peekRoles">
           {sortedRoles(h).map((r) => (
-            <span key={r} className={role === r ? 'current' : ''}>
+            <span key={r} className={current.includes(r) ? 'current' : ''}>
               {roles[r]}
               <Rank tier={tierFor(h, r)} />
             </span>
           ))}
         </div>
         {h.summary.trim() && <p>{h.summary}</p>}
+        {children && <div className="peekExtra">{children}</div>}
       </div>
     </div>,
     document.body,
@@ -142,7 +166,9 @@ export function HeroTile({ h, role, muted, badges, go, children }: Props) {
         <span className="caption">{h.name}</span>
       </a>
       {children}
-      {show && anchor.current && <Preview hero={h} role={role} anchor={anchor.current} />}
+      {show && anchor.current && (
+        <HeroPeek hero={h} role={role} anchor={anchor.current} id={'tip-' + h.id} />
+      )}
     </article>
   )
 }

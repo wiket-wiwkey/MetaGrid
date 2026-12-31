@@ -49,6 +49,19 @@ export function heroTier(hero: Hero, role = 0) {
   }
   return best
 }
+export function bestRoles(hero: Hero) {
+  const available = sortedRoles(hero)
+  if (!available.length) return []
+  let best = ''
+  for (const role of available) {
+    const tier = tierFor(hero, role)
+    if (tier && (!best || tiers.indexOf(tier) < tiers.indexOf(best))) best = tier
+  }
+  return best ? available.filter((role) => tierFor(hero, role) === best) : available.slice(0, 1)
+}
+export function highlightedRoles(hero: Hero, role = 0) {
+  return role && hero.roles.includes(role) ? [role] : bestRoles(hero)
+}
 export const norm = (q: string) =>
   q
     .toLowerCase()

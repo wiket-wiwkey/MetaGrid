@@ -677,6 +677,80 @@ kbd {
   line-height: 1.43;
   overflow-wrap: anywhere;
 }
+.peekExtra {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid #ffffff1a;
+}
+.peekMatch {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.peekMatchTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.peekMatchTop > span {
+  color: #b7adcf;
+  font-size: 10.5px;
+  line-height: 1.3;
+  font-weight: 620;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.peekMatchTop .matchupDelta {
+  flex: none;
+  font-size: 13px;
+}
+.peekMatchMeta {
+  color: #d9d3e9;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.peekPosBlock {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff12;
+}
+.peekPosLabel {
+  display: block;
+  margin-bottom: 5px;
+  color: #a99fbe;
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+.peekPosList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.peekPosChip {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 1px solid #ffffff1c;
+  border-radius: 6px;
+  background: #ffffff0a;
+  color: #e7e1f5;
+  font-size: 11.5px;
+  line-height: 1.18;
+}
+.peekPosChip.primary {
+  border-color: color-mix(in srgb, var(--hue) 48%, #ffffff1c);
+  color: var(--hue);
+  font-weight: 620;
+}
+.peekPosChip small {
+  color: #ada2c3;
+  font-size: 10px;
+  font-weight: 450;
+  white-space: nowrap;
+}
 .line {
   justify-content: space-between;
 }
@@ -898,6 +972,11 @@ body:has(dialog[open]) {
   gap: 20px;
   flex-wrap: wrap;
 }
+.roleNames > span.current {
+  color: var(--hue);
+  font-weight: 680;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--hue) 45%, transparent);
+}
 .roleNames .rank {
   height: 21px;
   width: 20px;
@@ -1048,6 +1127,61 @@ body:has(dialog[open]) {
 .matchupRole select:disabled + svg {
   opacity: 0.35;
 }
+.matchupControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -2px 0 12px;
+}
+.matchupMode {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #4b4364;
+  border-radius: 7px;
+  background: #171421;
+}
+.matchupMode button {
+  border-radius: 5px;
+  padding: 6px 11px;
+  color: #a99fbe;
+  font-size: 11.5px;
+  line-height: 1;
+  font-weight: 560;
+  transition:
+    color 0.16s,
+    background 0.16s,
+    box-shadow 0.16s;
+}
+.matchupMode button:hover {
+  color: #f0eaff;
+}
+.matchupMode button[aria-pressed='true'] {
+  background: linear-gradient(160deg, #3b3554, #2a2540);
+  box-shadow:
+    inset 0 0 0 1px #ffffff1f,
+    0 2px 5px #0005;
+  color: #f3eeff;
+}
+.matchupMode button.good[aria-pressed='true'] {
+  color: #91edb0;
+}
+.matchupMode button.bad[aria-pressed='true'] {
+  color: #ff929c;
+}
+.matchupMode button:focus-visible {
+  outline-offset: 1px;
+}
+.matchupOther {
+  margin-left: auto;
+}
+.matchupOther select {
+  max-width: 190px;
+  padding: 7px 26px 7px 10px;
+}
 .matchupSides {
   position: relative;
   display: grid;
@@ -1150,9 +1284,9 @@ body:has(dialog[open]) {
   font: 520 10.5px/1.12 var(--narrow);
   letter-spacing: 0.01em;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .matchupNone {
   display: flex;
@@ -1329,6 +1463,12 @@ body:has(dialog[open]) {
   }
   .matchupRole svg {
     right: 5px;
+  }
+  .matchupOther select {
+    max-width: 168px;
+  }
+  .matchupMode button {
+    padding: 5px 9px;
   }
   .matchupList {
     gap: 3px;

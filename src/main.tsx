@@ -37,6 +37,7 @@ import {
   tiers,
   explanations,
   art,
+  bestRoles,
   heroTier,
   sortedRoles,
   tierFor,
@@ -391,7 +392,7 @@ function App({ publication, failed }: { publication: Publication; failed: boolea
                   {sortedRoles(hero).map((r) => {
                     const Icon = roleIcons[r]
                     return (
-                      <span key={r}>
+                      <span key={r} className={bestRoles(hero).includes(r) ? 'current' : undefined}>
                         <Icon />
                         {roles[r]}
                         {tierFor(hero, r) && <Rank tier={tierFor(hero, r)} />}
