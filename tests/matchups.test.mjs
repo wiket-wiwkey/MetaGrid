@@ -83,19 +83,11 @@ test('Пары в выборке существуют, набрали миним
             assert.equal(typeof entry.delta, 'number')
             assert.ok(Number.isFinite(entry.delta))
             assert.ok(good ? entry.delta > 0 : entry.delta < 0, `${hero.id}:${role} ${label} ${key} знак дельты`)
-            assert.ok(entry.positions.length > 0, `${hero.id}:${role} ${label} ${key} позиции`)
-            let sum = 0
-            let previous = Infinity
-            for (const pos of entry.positions) {
-              assert.ok(Number.isInteger(pos.role) && pos.role >= 1 && pos.role <= 5)
-              assert.ok(Number.isInteger(pos.matches) && pos.matches > 0)
-              assert.ok(pos.matches <= previous, `${hero.id}:${role} ${label} ${key} порядок позиций`)
-              previous = pos.matches
-              sum += pos.matches
-              if (position) assert.equal(pos.role, position)
-            }
-            if (position) assert.deepEqual(entry.positions, [{ role: position, matches: entry.matches }])
-            if (!position) assert.equal(sum, entry.matches, `${hero.id}:${role} ${label} ${key} сумма позиций`)
+            assert.equal(entry.positions.length, 1, `${hero.id}:${role} ${label} ${key} одна позиция`)
+            const pos = entry.positions[0]
+            assert.ok(Number.isInteger(pos.role) && pos.role >= 1 && pos.role <= 5)
+            assert.equal(pos.matches, entry.matches, `${hero.id}:${role} ${label} ${key} матчи позиции`)
+            if (position) assert.equal(pos.role, position)
           }
           const deltas = rows.map((entry) => entry.delta)
           const sorted = [...deltas].sort((a, b) => (good ? b - a : a - b))
@@ -113,6 +105,15 @@ test('Пары в выборке существуют, набрали миним
   assert.ok(mars.all.synergyGood.some((entry) => entry.matches < 100))
   assert.equal(mars.positions[4].synergyGood.length, 6)
   assert.ok(mars.positions[4].enemyGood.every((entry) => entry.positions[0].role === 4))
+  const abaddon = matchupsFor('abaddon', 1)
+  assert.ok(abaddon)
+  const bristleback = abaddon.all.synergyGood.find((entry) => entry.id === 'bristleback')
+  assert.ok(bristleback)
+  assert.equal(bristleback.matches, 39)
+  assert.deepEqual(bristleback.positions, [{ role: 3, matches: 39 }])
+  assert.ok(!abaddon.all.synergyGood.some((entry) => entry.id === 'elder_titan'))
+  assert.equal(abaddon.positions[1].synergyGood.length, 0)
+  assert.ok(abaddon.positions[3].synergyGood.some((entry) => entry.id === 'bristleback'))
   const naga = bucketFor('naga_siren', 5)
   assert.ok(naga && naga.games < MIN_GAMES)
   const naga4 = bucketFor('naga_siren', 5, 4)

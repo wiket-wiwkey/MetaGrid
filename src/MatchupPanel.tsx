@@ -193,7 +193,7 @@ export default function Matchups({
   const games = data?.games ?? roleData?.all.games ?? 0
   const gamesLabel = games.toLocaleString('ru-RU')
   const labels = modeLabels[mode]
-  // A teammate cannot share the hero's own position, so show all synergy positions in that case.
+  // A teammate cannot share the hero's own position, so fall back to all synergy positions.
   const synergyFallback = !!(position && position === active && roleData)
   const synergySource = synergyFallback ? roleData?.all : available
   const synergyLabel = labels.synergy + (synergyFallback ? ' · все поз.' : '')
