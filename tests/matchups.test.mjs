@@ -20,9 +20,9 @@ test('Статистика противостояний покрывает вс�
   assert.equal(raw.windowDays, 14)
   assert.equal(MATCHUP_WINDOW_DAYS, 14)
   assert.equal(raw.minGames, 100)
-  assert.equal(raw.minMatches, 100)
+  assert.equal(raw.minMatches, 25)
   assert.equal(MIN_GAMES, 100)
-  assert.equal(MIN_MATCHES, 100)
+  assert.equal(MIN_MATCHES, 25)
   let roles = 0
   for (const hero of catalog.heroes) {
     const data = raw.heroes[hero.id]
@@ -110,7 +110,8 @@ test('Пары в выборке существуют, набрали миним
   assert.equal(mars.all.synergyBad.length, 6)
   assert.equal(mars.all.enemyGood.length, 6)
   assert.equal(mars.all.enemyBad.length, 6)
-  assert.ok(mars.positions[4].synergyGood.length >= 1)
+  assert.ok(mars.all.synergyGood.some((entry) => entry.matches < 100))
+  assert.equal(mars.positions[4].synergyGood.length, 6)
   assert.ok(mars.positions[4].enemyGood.every((entry) => entry.positions[0].role === 4))
   const naga = bucketFor('naga_siren', 5)
   assert.ok(naga && naga.games < MIN_GAMES)
@@ -133,6 +134,23 @@ test('Подсветка лучшей позиции работает и без 
   assert.deepEqual(bestRoles(synthetic), [3, 4])
   assert.deepEqual(highlightedRoles(synthetic, 0), [3, 4])
   assert.deepEqual(highlightedRoles(synthetic, 1), [1])
+  const untiered = {
+    ...mars,
+    roles: [1, 2, 3, 4, 5],
+    roleTiers: {},
+  }
+  assert.deepEqual(bestRoles(untiered), [])
+  assert.deepEqual(highlightedRoles(untiered, 0), [])
+  assert.deepEqual(highlightedRoles(untiered, 3), [])
+  const partial = {
+    ...mars,
+    roles: [1, 3, 4],
+    roleTiers: { 3: 'S', 4: 'B' },
+  }
+  assert.deepEqual(bestRoles(partial), [3])
+  assert.deepEqual(highlightedRoles(partial, 0), [3])
+  assert.deepEqual(highlightedRoles(partial, 1), [3])
+  assert.deepEqual(highlightedRoles(partial, 4), [4])
 })
 
 test('Формат винрейта и склонения', () => {

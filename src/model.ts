@@ -57,10 +57,13 @@ export function bestRoles(hero: Hero) {
     const tier = tierFor(hero, role)
     if (tier && (!best || tiers.indexOf(tier) < tiers.indexOf(best))) best = tier
   }
-  return best ? available.filter((role) => tierFor(hero, role) === best) : available.slice(0, 1)
+  return best ? available.filter((role) => tierFor(hero, role) === best) : []
 }
 export function highlightedRoles(hero: Hero, role = 0) {
-  return role && hero.roles.includes(role) ? [role] : bestRoles(hero)
+  const available = sortedRoles(hero)
+  const best = bestRoles(hero)
+  if (!best.length) return []
+  return role && available.includes(role) && tierFor(hero, role) ? [role] : best
 }
 export const norm = (q: string) =>
   q

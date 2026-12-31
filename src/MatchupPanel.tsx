@@ -62,7 +62,6 @@ function MatchupHero({
     : position
       ? [{ role: position, matches: entry.matches }]
       : []
-  const primaryRole = positions[0]?.role ?? (position || sortedRoles(hero)[0] || 0)
   const tipID = `matchup-tip-${side}-${entry.id}`
   const positionsText = positions
     .map(
@@ -135,7 +134,7 @@ function MatchupHero({
         <span className="matchupName">{hero.name}</span>
       </a>
       {show && anchor.current && (
-        <HeroPeek hero={hero} role={primaryRole} anchor={anchor.current} id={tipID}>
+        <HeroPeek hero={hero} role={0} anchor={anchor.current} id={tipID}>
           <div className="peekMatch">
             <div className="peekMatchTop">
               <span>
@@ -194,6 +193,10 @@ export default function Matchups({
   const games = data?.games ?? roleData?.all.games ?? 0
   const gamesLabel = games.toLocaleString('ru-RU')
   const labels = modeLabels[mode]
+  // A teammate cannot share the hero's own position, so show all synergy positions in that case.
+  const synergyFallback = !!(position && position === active && roleData)
+  const synergySource = synergyFallback ? roleData?.all : available
+  const synergyLabel = labels.synergy + (synergyFallback ? ' · все поз.' : '')
 
   function list(entries: MatchupEntry[], side: 'synergy' | 'enemy') {
     if (!entries.length)
@@ -215,7 +218,7 @@ export default function Matchups({
               currentHero={hero}
               entry={entry}
               side={side}
-              position={position}
+              position={side === 'synergy' && synergyFallback ? 0 : position}
               go={go}
             />
           )
@@ -286,8 +289,15 @@ export default function Matchups({
       {available ? (
         <div className="matchupSides">
           <div className="matchupSide">
-            <div className="matchupLabel">{labels.synergy}</div>
-            {list(mode === 'good' ? available.synergyGood : available.synergyBad, 'synergy')}
+            <div className="matchupLabel">{synergyLabel}</div>
+            {list(
+              synergySource
+                ? mode === 'good'
+                  ? synergySource.synergyGood
+                  : synergySource.synergyBad
+                : [],
+              'synergy',
+            )}
           </div>
           <div className="matchupSide">
             <div className="matchupLabel">{labels.enemy}</div>
